@@ -1,0 +1,69 @@
+/* MENU: composizione editoriale. Una fotografia grande per piatto, il nome accanto (mai sovrapposto, un solo colore), un indice minimale.
+   Categorie come testo, transizioni fotografiche a tendina. */
+.menu{position:relative;padding:var(--sec-y) var(--pad-x);background:var(--farina);overflow:hidden}
+
+.menu__testa{display:flex;align-items:flex-end;justify-content:space-between;gap:32px 48px;flex-wrap:wrap}
+.menu__titolo{margin-top:var(--gap-label);max-width:11em}
+
+/* categorie: solo testo, una barra segna quella attiva */
+.menu__cat{display:flex;gap:clamp(14px,2vw,32px);flex-wrap:wrap;padding-bottom:.6rem}
+.menu__cat button{position:relative;padding:.5rem 0;font:700 var(--fs-nav)/1.2 var(--sans);letter-spacing:0;opacity:.45;transition:opacity .3s}
+.menu__cat button sup{font-size:.62em;font-weight:500;margin-left:.2em;vertical-align:top;position:relative;top:-.15em}
+.menu__cat button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rosso);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.menu__cat button:hover{opacity:.85}
+.menu__cat button[aria-selected="true"]{opacity:1}
+.menu__cat button[aria-selected="true"]::after{transform:none}
+
+/* scena: indice | fotografia | scheda (il nome entra sulla foto) */
+.menu__scena{display:grid;grid-template-columns:minmax(10rem,14rem) minmax(0,1fr) minmax(0,.78fr);align-items:center;gap:0 clamp(24px,3vw,56px);margin-top:var(--gap-blocchi)}
+
+.menu__indice{list-style:none;display:flex;flex-direction:column;gap:.15rem}
+.menu__indice button{display:grid;grid-template-columns:2.1rem 1fr;align-items:baseline;width:100%;text-align:left;padding:.6rem 0;opacity:.36;transition:opacity .35s,transform .5s var(--ease)}
+.menu__indice button i{font:500 var(--fs-label)/1 var(--sans);font-style:normal;letter-spacing:.08em}
+.menu__indice button span{font:var(--peso-display) var(--fs-h4)/1.12 var(--display);letter-spacing:var(--ls-h3)}
+.menu__indice button:hover{opacity:.8;transform:translateX(6px)}
+.menu__indice button[aria-current="true"]{opacity:1;transform:translateX(10px)}
+.menu__indice button[aria-current="true"] i{color:var(--rosso)}
+
+/* fotografia: i livelli si sovrappongono, il nuovo entra con una tendina */
+.menu__foto{position:relative;aspect-ratio:1;width:100%;max-height:78vh;justify-self:center;touch-action:pan-y;overflow:hidden;border-radius:var(--r-foto)}
+.menu__img{position:absolute;inset:0;overflow:hidden;clip-path:inset(0)}
+.menu__img img{width:100%;height:100%;object-fit:cover;transform:scale(1.001);transition:transform 1.2s var(--ease);will-change:transform}
+.menu__foto:hover .menu__img:last-child img{transform:scale(1.045)}
+
+/* scheda: accanto alla foto, mai sovrapposta (scelta del cliente). Nome in Zodiak, tutto forno; ingredienti in Satoshi.
+   Il corpo del nome dipende dalla larghezza della colonna (container query): la parola piu' lunga ci sta sempre, senza spezzarsi. */
+.menu__scheda{position:relative;z-index:2;min-width:0;container-type:inline-size}
+.menu__num{font:700 var(--fs-label)/1.2 var(--sans);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--rosso);margin-bottom:var(--gap-label)}
+.menu__nome{font-family:var(--display);font-weight:var(--peso-display);font-size:clamp(2.25rem,14cqi,4.75rem);line-height:1;letter-spacing:var(--ls-h2);color:var(--forno);overflow:hidden;padding:.08em 0 .2em;margin:-.08em 0 -.2em;text-wrap:balance;hyphens:manual}
+.menu__nome span{display:block;will-change:transform}
+.menu__ingr{margin-top:var(--gap-titolo);max-width:24em;font-size:var(--fs-menu);line-height:var(--lh-p);letter-spacing:var(--ls-p);opacity:.88}
+.menu__nota{margin-top:var(--gap-blocchi);font-size:var(--fs-label);opacity:.6}
+
+@media (max-width:900px){
+  .menu{padding:var(--sec-y) var(--pad-x)}
+  .menu__testa{align-items:flex-start;flex-direction:column;gap:22px}
+  .menu__cat{flex-wrap:nowrap;overflow-x:auto;gap:22px;margin:0 calc(var(--pad-x) * -1);padding:0 var(--pad-x) .4rem;width:calc(100% + var(--pad-x) * 2);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .menu__cat::-webkit-scrollbar{display:none}
+  .menu__cat button{flex:none;opacity:.5;padding:.7rem 0}
+  .menu__scena{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:26px}
+  .menu__foto{order:1;margin:0 calc(var(--pad-x) * -1);width:calc(100% + var(--pad-x) * 2);max-height:none}
+  .menu__scheda{order:2;margin:var(--s-5) 0 0 0;padding:0}
+  .menu__foto{border-radius:var(--r-foto)}
+  .menu__nome{font-size:clamp(2.25rem,13cqi,3rem)}
+  .menu__num{margin-bottom:var(--s-3)}
+  .menu__ingr{margin-top:var(--s-4);font-size:1.125rem}
+  /* l'indice diventa una striscia di nomi sotto la scheda */
+  .menu__indice{order:3;flex-direction:row;gap:.4rem;overflow-x:auto;margin:1.6rem calc(var(--pad-x) * -1) 0;padding:0 var(--pad-x) .3rem;scrollbar-width:none}
+  .menu__indice::-webkit-scrollbar{display:none}
+  .menu__indice li{flex:none}
+  .menu__indice button{display:block;padding:.75rem 1rem;border-radius:var(--r-btn);box-shadow:inset 0 0 0 1.5px rgba(41,33,28,.22);opacity:.7;transform:none!important;white-space:nowrap}
+  .menu__indice button i{display:none}
+  .menu__indice button span{font-size:1rem}
+  .menu__indice button[aria-current="true"]{opacity:1;background:var(--forno);color:var(--farina);box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .menu__img img{transition:none}
+}
+.menu__cat button{opacity:.72}  /* V9: contrasto AA sulle categorie non attive (prima .45) */
+.menu__indice button{opacity:.66}  /* V9: contrasto AA per i piatti non attivi (prima .36) */

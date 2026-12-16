@@ -1,0 +1,29 @@
+/* «LE COSE BELLE SI CONDIVIDONO»: composizione fotografica asimmetrica su 12 colonne, parallax differenziato,
+   titolo che passa sopra le foto. Mobile: colonna unica, foto sfalsate a destra e a sinistra. */
+.esp{position:relative;background:var(--farina);padding:var(--sec-y) var(--pad-x) clamp(16px,2vw,40px);overflow:hidden}
+.esp__griglia{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2vw;align-items:start}
+.esp__f{position:relative;margin:0;overflow:hidden;border-radius:var(--r-foto);background:rgba(41,33,28,.08);will-change:transform}
+.esp__f img{display:block;width:100%;height:100%;object-fit:cover}
+.esp__titolo{grid-column:2/12;grid-row:3;position:relative;z-index:4;margin:var(--s-7) 0 0;max-width:10em}
+.esp__testo{grid-column:6/12;grid-row:4;margin-top:var(--s-5);font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:-.01em;max-width:22em}
+.esp__nota{margin-top:var(--gap-blocchi);font-size:var(--fs-label);opacity:.6}
+
+.esp__f--1{grid-column:1/8;grid-row:1/3;aspect-ratio:3/2}
+.esp__f--2{grid-column:9/13;grid-row:1/4;aspect-ratio:4/5;margin-top:clamp(40px,12vh,140px)}
+.esp__f--3{grid-column:1/5;grid-row:4/7;aspect-ratio:4/5;margin-top:clamp(30px,8vh,90px)}
+.esp__f--4{grid-column:9/13;grid-row:5/7;aspect-ratio:1;margin-top:clamp(0px,2vh,30px)}
+.esp__f--5{grid-column:5/8;grid-row:5/7;aspect-ratio:3/4;margin-top:clamp(90px,13vh,150px)}   /* chiude la composizione sulla stessa linea di foto 3 e 4: niente vuoto in fondo */
+
+@media (max-width:900px){
+  .esp{padding:var(--sec-y) var(--pad-x) var(--s-6)}
+  .esp__griglia{display:flex;flex-direction:column;gap:0}
+  .esp__titolo{order:0;margin:0 0 var(--gap-titolo);max-width:none}
+  .esp__testo{order:1;margin:0 0 var(--s-7)}
+  .esp__f{margin:0 0 2.4rem;width:82%}
+  .esp__f:nth-of-type(even){margin-left:auto;width:70%}
+  .esp__f--1{order:2;aspect-ratio:4/3;width:100%}
+  .esp__f--2{order:3;aspect-ratio:4/5}
+  .esp__f--3{order:4;aspect-ratio:4/5}
+  .esp__f--4{order:5;aspect-ratio:1}
+  .esp__f--5{order:6;aspect-ratio:3/4}
+}

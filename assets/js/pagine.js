@@ -1,0 +1,2 @@
+/* Pagine editoriali senza pin: stessa regia di ingresso della home. */
+(function(E){function start(){if(E && E.avviaSezioni) E.avviaSezioni();else document.documentElement.classList.remove('rv');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();})(window.Eduardo);

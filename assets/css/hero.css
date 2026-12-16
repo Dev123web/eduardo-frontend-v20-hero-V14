@@ -1,0 +1,264 @@
+/* HERO V5: il prodotto attraversa la pagina.
+   Struttura: .hero__corsa (alto quanto lo scroll) > .hero__scena (sticky, 100svh) con
+   - pannelli HTML/CSS con la palette del sito (gesto, fuoco, tavola) che scorrono sotto il prodotto;
+   - il forno scenografico in due livelli (fondo + facciata con la bocca trasparente): la pizza passa in mezzo e viene coperta davvero;
+   - il prodotto fotorealistico su canvas (sequenze trasparenti, nessuno sfondo fotografico);
+   - tutto il testo in HTML. Posizioni e tempi: hero.js + media-config.js (hero5). */
+.hero{position:relative;background:var(--forno)}
+.hero__corsa{position:relative;height:1000svh;height:1000vh}   /* l'altezza reale la imposta hero.js dalla timeline */
+.hero__scena{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#8e1a10;isolation:isolate}
+.hero__pannello{position:absolute;inset:0;will-change:transform}
+/* fondi: solo colori e gradienti del design system (nessuna fotografia) */
+.hero__pannello--gesto{background:radial-gradient(120% 95% at 68% 52%,#b4231a 0%,#9a1a10 52%,#7a1008 100%);z-index:1}
+.hero__pannello--fuoco{background:radial-gradient(90% 80% at 64% 56%,#3a2a21 0%,#29211c 55%,#1b1511 100%);z-index:2;transform:translate3d(0,101%,0)}
+.hero__pannello--tavola{background:radial-gradient(100% 90% at 66% 54%,#f6eedd 0%,#f3e9d7 52%,#e8dcc2 100%);z-index:3;transform:translate3d(0,101%,0)}
+.hero__pannello--gesto::after,.hero__pannello--fuoco::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(25,14,10,.38) 0%,rgba(25,14,10,.16) 34%,rgba(25,14,10,0) 58%)}
+.hero__pannello--tavola::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(243,233,215,.55) 0%,rgba(243,233,215,0) 40%),linear-gradient(180deg,rgba(243,233,215,0) 62%,#f3e9d7 100%)}   /* V8: in fondo la tavola e' esattamente il farina del menu che segue (nessuna giuntura) */
+
+/* V6: il filo farina in cima ai pannelli e' un'ombra interna, non un bordo: un bordo sposta di 6 px gli elementi posizionati dentro (era il salto della pizza all'ingresso nel forno) */
+/* forno: due immagini identiche (fondo + facciata con bocca trasparente); la pizza sta in mezzo */
+.hero__forno{position:absolute;left:0;top:0;width:60vw;aspect-ratio:2567/1609;transform-origin:50% 50%;will-change:transform;pointer-events:none}
+.hero__forno img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+.hero__forno-fronte{z-index:3}.hero__forno-fondo{z-index:1}
+.hero__prod--dentro{position:absolute;z-index:2}
+.hero__brace{position:absolute;z-index:1;left:22%;top:25%;width:56%;height:56%;border-radius:50%;opacity:0;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,150,60,.62),rgba(255,92,24,.26) 45%,rgba(255,92,24,0) 72%);will-change:opacity,transform}
+/* canvas del prodotto: coprono tutta la scena; la loro risoluzione la fissa hero.js (devicePixelRatio) */
+.hero__prod{display:block;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.hero__prod--fuori{z-index:5}
+.hero__forno .hero__prod--dentro{left:0;top:0}
+
+.hero__testo{will-change:opacity,transform}
+.hero__sez{position:relative}
+.hero__sez--rosso{min-height:100vh;min-height:100svh;background:var(--rosso)}
+.hero__testo{position:absolute;z-index:7;left:5vw;bottom:12vh;width:min(52vw,740px);color:var(--farina);text-shadow:0 1px 22px rgba(41,33,28,.4);pointer-events:none}
+.hero__testo .btn,.hero__testo a{pointer-events:auto;text-shadow:none}
+.hero__testo--chiaro{color:var(--forno);text-shadow:none;width:min(40vw,560px)}
+.hero__testo .kicker{color:var(--farina);opacity:.85;margin:0 0 .9rem}
+.hero__testo--chiaro .kicker{color:var(--rosso);opacity:1}
+.hero__titolo{font-size:var(--fs-h1);line-height:var(--lh-h1)}
+.hero__titolo em{color:var(--farina)}   /* il rosso non si legge sul banco: la parola resta in corsivo, in farina */
+.hero__titolo .parola{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .04em .12em;margin:-.06em -.04em -.12em}
+.hero__titolo .parola>span{display:inline-block}
+.hero__titolo em.parola{padding-bottom:.3em;margin-bottom:-.3em}
+.hero__h2{font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2);margin:0;text-wrap:balance}
+.hero__sotto{margin:var(--gap-titolo) 0 0;font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:-.01em;max-width:20em;opacity:.9;text-wrap:pretty}
+.hero__azione{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.8rem}
+.hero__testo--tre{left:5vw;bottom:12vh;width:min(54vw,780px);pointer-events:none;text-shadow:none}
+.hero__testo--tre h2{font-size:var(--fs-h2);line-height:var(--lh-h2);color:var(--farina)}
+.hero__testo--tre h2 em{color:var(--farina)}
+.hero__testo--tre .hero__azione{margin-top:2rem}
+.hero__testo--finale .hero__azione{margin-top:1.6rem}
+.hero__testo--finale{width:min(24vw,340px)}
+
+/* chiusura sul rosso: il bordo ondulato sale sul tavolo, poi la sezione scorre via nell'onda verso il menu */
+.hero__sez--rosso{z-index:5}
+.hero__bordo{position:absolute;left:0;top:-89px;width:100%;height:90px;display:block;z-index:5;shape-rendering:geometricPrecision;pointer-events:none}
+.hero__bordo path{fill:var(--rosso)}
+
+/* sigillo: colonna di sinistra, sopra il titolo */
+.hero__sigillo{position:absolute;left:5vw;top:clamp(104px,16vh,160px);z-index:6;width:clamp(108px,9.2vw,148px);aspect-ratio:1;pointer-events:none}
+.hero__sigillo svg{width:100%;height:100%;overflow:visible;display:block}
+.hero__sigillo .fondo{fill:var(--rosso)}
+.hero__sigillo .giro{transform-origin:80px 80px;animation:sigillo 46s linear infinite}
+.hero__sigillo text{fill:var(--farina);font-family:var(--sans);font-weight:700;font-size:10.2px;letter-spacing:.04em}
+.hero__sigillo .dal{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.hero__sigillo .anno{font-family:var(--display);font-weight:var(--peso-display);font-size:30px;letter-spacing:-.02em}
+@keyframes sigillo{to{transform:rotate(360deg)}}
+.hero__scorri{position:absolute;left:50%;bottom:4vh;z-index:8;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:var(--fs-label);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--farina);text-shadow:0 1px 12px rgba(41,33,28,.5)}
+.hero__scorri i{display:block;width:1px;height:40px;background:var(--farina);transform-origin:top;animation:goccia 2s ease-in-out infinite}
+@keyframes goccia{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* desktop: il titolo resta nella colonna sinistra («Pizza fatta» su una riga) e non tocca la pizza */
+@media (min-width:901px){
+  .hero__titolo{font-size:min(var(--fs-h1),7.4vw)}
+  .hero__testo--tre h2,.hero__h2{font-size:min(var(--fs-h2),5.2vw)}
+  .hero__testo--chiaro .hero__h2{font-size:min(var(--fs-h2),4.4vw)}
+  .hero__testo--finale .hero__h2{font-size:clamp(1.75rem,2.5vw,2.4rem);line-height:1.08}
+}
+/* mobile: il testo sta in alto, la pizza resta nella parte bassa dello schermo */
+@media (max-width:900px){
+  .hero__testo,.hero__testo--chiaro,.hero__testo--finale{left:6vw;right:6vw;width:auto;bottom:auto;top:calc(var(--hdr) + 18px)}
+  .hero__testo--tre{top:auto;bottom:calc(10vh + 100vh - 100svh)}
+  .hero__titolo{font-size:min(var(--fs-h1),13.4vw)}
+  .hero__h2{font-size:min(var(--fs-h2),11.4vw)}
+  .hero__sotto{font-size:1.0625rem;margin-top:.9rem}
+  .hero__azione{margin-top:1.1rem}
+  .hero__testo .btn{min-height:48px}
+    .hero__scorri,.hero__sigillo{display:none}
+}
+@media (min-width:901px) and (max-height:700px){.hero__sigillo{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .hero__scorri i,.hero__sigillo .giro{animation:none}
+}
+
+/* stato finale (sezione rossa): kicker e frase come nel resto del sito */
+.hero__kicker{color:var(--farina);opacity:.85;margin:0 0 var(--gap-label)}
+.hero__lead{margin:var(--gap-titolo) 0 0;max-width:22em;font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:-.01em;color:var(--farina)}
+.hero__testo--tre .hero__azione{margin-top:1.8rem}
+@media (max-width:900px){.hero__kicker,.hero__lead{display:none}}
+
+/* alternativa statica (reduced motion): una sola composizione ferma */
+.hero--statico .hero__corsa{height:auto}
+.hero--statico .hero__scena{position:relative;overflow:hidden}
+.hero__fermo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:translateX(17%);z-index:1}
+.hero--statico .hero__titolo,.hero--statico .hero__titolo em,.hero--statico .hero__sotto,.hero--statico .hero__sotto *{color:var(--forno)}
+@media (max-width:900px){.hero__fermo{transform:translate(0,22%) scale(1.1);object-position:50% 50%}}
+.hero--statico .hero__testo--uno{opacity:1!important;visibility:visible!important}
+
+/* V7 - il forno: la ripresa dell'interno usa la stessa mappatura del prodotto; i bordi sfumano nel pannello scuro (nessun riquadro) */
+.hero__vista{position:absolute;z-index:0;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 62% 64% at 60% 52%,#000 66%,rgba(0,0,0,.55) 84%,transparent 100%);
+          mask-image:radial-gradient(ellipse 62% 64% at 60% 52%,#000 66%,rgba(0,0,0,.55) 84%,transparent 100%)}
+.hero__pannello--fuoco .hero__forno{display:none}
+@media (max-width:900px){
+  .hero__vista{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+}
+
+/* =====================  HERO V9 - linguaggio editoriale (A) + profondita' (B) + materiali reali (C)  ===================== */
+.hero__pannello--gesto{background:radial-gradient(110% 90% at 64% 52%,#fbf5ea 0%,#f3e9d7 52%,#e8dbc1 100%)}
+.hero__pannello--gesto::after,.hero__pannello--fuoco::after,.hero__pannello--tavola::after{content:none}
+.hero__pannello--tavola{background:radial-gradient(110% 90% at 60% 50%,#f7f0e2 0%,#f3e9d7 60%,#f3e9d7 100%)}
+.hero__grana{position:absolute;inset:0;opacity:.42;mix-blend-mode:multiply;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .33 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* fasce ambra (piastrelle del locale) nel forno */
+.hero__ambra{position:absolute;left:3.2vw;top:0;bottom:0;display:flex;gap:.9vw;z-index:2;pointer-events:none}
+.hero__ambra i{width:1.9vw;height:100%;background:linear-gradient(180deg,#e7b35c,#b97722);opacity:.92;transform:translate3d(0,var(--ty,100%),0)}
+.hero__vista{z-index:1}
+/* tovaglietta terracotta sotto il piatto */
+.hero__tovaglietta{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#c8693c 0%,#bb5c31 78%,#b0552d 100%);box-shadow:inset 0 0 0 2px rgba(231,179,92,.0);transform-origin:50% 50%;opacity:0}
+.hero__tovaglietta::after{content:"";position:absolute;inset:-3.2%;border-radius:50%;border:1.5px dashed rgba(185,119,34,.55)}
+/* numerazione delle fasi dietro il soggetto */
+.hero__numero{position:absolute;inset:0;z-index:4;pointer-events:none}
+.hero__numero span{position:absolute;right:3vw;top:50%;font-family:var(--font-display,"Zodiak"),serif;font-size:min(46vw,82vh);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(180,22,12,.2);transform:translate3d(0,-50%,0);opacity:0}
+.hero__numero span:nth-child(2){-webkit-text-stroke-color:rgba(231,179,92,.26);left:28vw;right:auto}
+.hero__numero span:nth-child(3){-webkit-text-stroke-color:rgba(187,92,49,.24);left:3vw;right:auto}
+.hero__polvere{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero__polvere--dietro{z-index:4}.hero__prod--fuori{z-index:5}.hero__polvere--davanti{z-index:6}
+/* annotazioni tracciate a mano (coordinate della scena) */
+.hero__note{position:absolute;z-index:7;pointer-events:none;overflow:visible}
+.hero__note path{fill:none;stroke:var(--rosso);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:var(--l,400);stroke-dashoffset:var(--l,400)}
+.hero__note text{font-family:var(--font-display,"Zodiak"),serif;font-style:italic;font-size:34px;fill:var(--rosso);opacity:0}
+.hero__note .nota--chiara path{stroke:var(--farina)}.hero__note .nota--chiara text{fill:var(--farina)}
+/* fascia del pomodoro: copre il raccordo in asse */
+.hero__fascia{position:absolute;top:-6vh;bottom:-6vh;left:0;width:100vw;z-index:8;background:var(--rosso);transform:translate3d(130vw,0,0) skewX(-7deg);display:flex;align-items:center;justify-content:center;pointer-events:none;will-change:transform}
+.hero__fascia-testo{font-family:var(--font-display,"Zodiak"),serif;font-size:min(7.2vw,120px);line-height:.95;color:var(--farina);transform:skewX(7deg);text-align:center;letter-spacing:-.02em;padding:0 4vw}
+.hero__fascia-testo em{color:#f0c27a}
+/* testi: allineamenti alternati */
+.hero__testo{text-shadow:none}
+.hero__occhiello{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:0 0 1.1rem;color:currentColor;opacity:.85}
+.hero__occhiello b{color:var(--rosso);opacity:1}
+.hero__testo--uno{left:6vw;top:clamp(110px,19vh,190px);bottom:auto;color:var(--forno);width:min(40vw,620px)}
+.hero__testo--uno .hero__titolo{font-size:clamp(60px,8.6vw,138px);line-height:.9;letter-spacing:-.03em}
+.hero__testo--uno .hero__titolo em{color:var(--rosso)}
+.hero__testo--uno .hero__sotto{max-width:24em;margin-top:1.5rem;color:var(--forno)}
+.hero__azione{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.hero__link{font-weight:700;color:var(--forno);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.hero__testo--centro{left:8vw;right:8vw;top:auto;bottom:7vh;width:auto;text-align:center;color:var(--farina);text-shadow:0 2px 28px rgba(20,10,5,.45)}
+.hero__testo--centro .hero__occhiello b{color:#e7b35c}
+.hero__testo--centro .hero__h2,.hero__testo--destra .hero__h2,.hero__testo--finale .hero__h2{font-size:clamp(46px,6.6vw,112px);line-height:.92;letter-spacing:-.03em}
+.hero__testo--centro .hero__sotto{margin:1rem auto 0;max-width:30em}
+.hero__testo--destra{left:6vw;right:auto;top:auto;bottom:11vh;width:min(30vw,460px);text-align:left;color:var(--forno)}
+.hero__testo--destra .hero__h2 em{color:#bb5c31}
+.hero__testo--finale{left:0;top:0;bottom:auto;width:min(66vw,1000px);text-align:center;color:var(--farina);text-shadow:0 2px 34px rgba(60,12,4,.6);transform:translate(-50%,-50%)}
+.hero__testo--finale .hero__azione{justify-content:center;margin-top:1.6rem}
+.hero .btn--chiaro{background:var(--farina);color:var(--rosso);border-color:var(--farina);text-shadow:none}
+.hero__testo em{font-style:italic}
+/* indice delle fasi */
+.hero__fasi{position:absolute;right:2.4vw;top:50%;transform:translateY(-50%);z-index:9;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;counter-reset:f}
+.hero__fasi li{counter-increment:f;display:flex;align-items:center;justify-content:flex-end;gap:10px;opacity:.38;color:var(--fase-col,var(--forno));transition:opacity .3s}
+.hero__fasi li::before{content:"0" counter(f)}
+.hero__fasi li::after{content:"";width:18px;height:1px;background:currentColor;transition:width .3s}
+.hero__fasi li.attiva{opacity:1}.hero__fasi li.attiva::after{width:38px}
+.hero__scorri{color:var(--forno);text-shadow:none}
+.hero__sigillo{left:auto;right:6vw;top:auto;bottom:7vh}
+@media (max-width:900px){
+  .hero__testo--uno{left:6vw;right:6vw;top:calc(var(--hdr,64px) + 4vh);width:auto}
+  .hero__testo--uno .hero__titolo{font-size:clamp(48px,14vw,72px)}
+  .hero__testo--uno .hero__sotto{font-size:15px;max-width:none}
+  .hero__testo--centro{top:calc(var(--hdr,64px) + 3vh);width:88vw}
+  .hero__testo--centro .hero__h2,.hero__testo--destra .hero__h2,.hero__testo--finale .hero__h2{font-size:clamp(38px,11vw,58px)}
+  .hero__testo--destra{right:6vw;left:6vw;width:auto;top:calc(var(--hdr,64px) + 4vh);bottom:auto}
+  .hero__testo--centro{top:calc(var(--hdr,64px) + 3vh);bottom:auto}
+  .hero__testo--finale{width:86vw}
+  .hero__fasi,.hero__note{display:none}
+  .hero__numero span{font-size:70vw;top:62%}
+  .hero__sigillo{right:5vw;top:auto;bottom:4vh;width:84px}
+  .hero__fascia{width:120vw}.hero__fascia-testo{font-size:10.5vw}
+  .hero__ambra{left:2vw}.hero__ambra i{width:2.4vw}
+}
+
+/* V9 - ritocchi di composizione */
+.hero__testo--destra .hero__h2{font-size:clamp(40px,4.6vw,80px)}
+@media (min-width:901px){.hero__testo--destra .hero__h2{white-space:nowrap}}
+.hero__testo--centro .hero__h2 em{color:#e7b35c}
+.hero__testo--finale::before{content:"";position:absolute;left:50%;top:50%;width:120%;height:150%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(52,14,4,.38),rgba(52,14,4,0));z-index:-1;pointer-events:none}
+.hero__testo--finale .hero__h2{text-shadow:0 2px 26px rgba(40,8,2,.7)}
+.hero__fasi{right:auto;left:50%;top:auto;bottom:3.4vh;transform:translateX(-50%);flex-direction:row;gap:28px}
+.hero__fasi li{justify-content:center}
+.hero__scorri{display:none}
+@media (max-width:900px){.hero__fasi{display:flex;gap:14px;font-size:10px;bottom:2.4vh}.hero__fasi li::after{width:10px}.hero__fasi li.attiva::after{width:22px}}
+
+@media (max-width:900px){.hero__testo--uno .hero__sotto{font-size:14px;max-width:32ch}.hero__testo--uno .hero__h1{font-size:clamp(44px,12vw,60px)}}
+
+/* V9 - revisione art direction (frontend-design + review-animations):
+   una sola numerazione strutturale (numerali grandi + indice fasi), niente occhielli ripetuti sopra ogni titolo;
+   un solo accento corsivo nella hero (il titolo d'apertura): gli altri titoli parlano in tondo, piu' asciutti;
+   indice delle fasi in minuscolo, senza spaziatura da etichetta. */
+.hero .hero__occhiello{display:none}
+.hero__testo--centro .hero__h2 em,.hero__testo--destra .hero__h2 em,.hero__testo--finale .hero__h2 em,.hero__fascia em{font-style:normal;color:inherit}
+.hero__testo--destra .hero__h2{color:var(--forno)}
+.hero__fasi{text-transform:none;letter-spacing:.01em;font-weight:500;font-size:13px}
+@media (min-width:901px){.hero__testo--destra .hero__h2{white-space:normal;font-size:clamp(44px,4.4vw,78px);max-width:9ch}}
+@media (max-width:900px){.hero__fasi{font-size:11px;gap:10px}.hero__fasi li{white-space:nowrap}}
+
+/* ===== V10 - pulizia della direzione grafica (frontend-design: spendere l'audacia in un punto solo) =====
+   tolti: numerali giganti (doppione dell'indice), barre ambra nel forno, disco terracotta sotto il piatto, nota "stesa a mano".
+   La fascia del raccordo non e' piu' un muro rosso a tutto schermo: e' una velatura tonale (farina scura) con bordi morbidi,
+   il testo resta rosso. Il rosso torna identitario (titolo d'apertura, CTA, sigillo), non uno sfondo che attraversa la hero. */
+.hero__numero,.hero__ambra,.hero__tovaglietta,#tovaglietta,.nota[data-nota="mano"]{display:none!important}
+.hero__fascia{background:linear-gradient(90deg,rgba(232,220,194,0) 0,#ece1cb 9%,#ece1cb 91%,rgba(232,220,194,0) 100%)}
+.hero__fascia-testo{color:var(--rosso)}
+.hero__fascia-testo em{color:var(--rosso)}
+
+/* V10 - titolo d'apertura a gradini (composizione editoriale asimmetrica): le righe rientrano come una pila di impasto,
+   il testo e la CTA si allineano al rientro dell'ultima riga. Solo desktop. */
+@media (min-width:901px){
+  .hero__testo--uno{width:min(46vw,720px)}
+  .hero__testo--uno .hero__titolo{font-size:clamp(66px,9.2vw,150px);line-height:.86;letter-spacing:-.04em}
+  .hero__testo--uno .hero__titolo .parola:nth-of-type(2){margin-left:.55em}
+  .hero__testo--uno .hero__titolo em.parola{margin-left:1.1em}
+  .hero__testo--uno .hero__sotto,.hero__testo--uno .hero__azione{margin-left:calc(clamp(66px,9.2vw,150px) * 1.1)}
+  .hero__testo--uno .hero__sotto{font-size:clamp(16px,1.2vw,19px);max-width:23em;margin-top:1.7rem}
+}
+@media (min-width:901px){
+  .hero__testo--uno .hero__titolo{font-size:clamp(62px,8.1vw,136px)}
+  .hero__testo--uno .hero__titolo em.parola{margin-left:.85em}
+  .hero__testo--uno .hero__sotto,.hero__testo--uno .hero__azione{margin-left:calc(clamp(62px,8.1vw,136px) * .85)}
+}
+/* finale: senza il disco terracotta la velatura scura diventava un alone grigio sul fondo farina: resta solo dentro il piatto */
+.hero__testo--finale::before{width:92%;height:118%;background:radial-gradient(closest-side,rgba(52,14,4,.30),rgba(52,14,4,0))}
+
+#note{display:none!important}
+@media (min-width:901px){.hero__fascia{width:126vw}}
+@media (min-width:901px){.hero__fascia-testo{max-width:62vw;font-size:min(6.2vw,104px);line-height:1}}
+@media (max-width:900px){.hero__fascia{width:130vw}.hero__fascia-testo{font-size:9.6vw;max-width:78vw;line-height:1.02}}
+
+/* ===== V11 ===== */
+.hero__fascia{display:none!important}
+/* ingredienti in scena: colonna sinistra, stessa scala del titolo d'apertura, nessuna fascia che copre la pizza */
+.hero__ingr{position:absolute;z-index:8;left:6vw;top:clamp(120px,22vh,220px);margin:0;max-width:34vw;visibility:hidden;pointer-events:none;
+  font-family:var(--display);font-weight:var(--peso-display,500);font-size:clamp(50px,6.6vw,112px);line-height:.92;letter-spacing:-.035em;color:var(--forno)}
+.hero__ingr span{display:block;opacity:0;will-change:transform,opacity}
+.hero__ingr span:nth-child(2){margin-left:.45em}
+.hero__ingr span:nth-child(3){margin-left:.9em;color:var(--basilico,#4d6337)}
+.hero__ingr em{font-style:italic}
+@media (max-width:900px){.hero__ingr{left:6vw;right:6vw;max-width:none;top:calc(var(--hdr,64px) + 4vh);font-size:clamp(40px,11vw,60px)}}
+.hero__ingr em{font-style:normal}
+
+.hero__testo--finale{text-align:left;color:var(--forno);text-shadow:none;width:min(38vw,600px)}
+.hero__testo--finale::before{display:none}
+.hero__testo--finale .hero__h2{text-shadow:none;font-size:clamp(52px,6.4vw,108px);line-height:.92;letter-spacing:-.035em}
+.hero__testo--finale .hero__azione{justify-content:flex-start}
+.hero .hero__testo--finale .btn--chiaro{background:var(--rosso);color:var(--farina)}
+@media (max-width:900px){.hero__testo--finale{text-align:left;width:auto}.hero__testo--finale .hero__h2{font-size:clamp(40px,11vw,60px)}}
+.hero__ingr{max-width:none;white-space:nowrap;font-size:clamp(44px,5.4vw,92px)}.hero__ingr span{overflow-wrap:normal;word-break:keep-all}
+@media (max-width:900px){.hero__testo--finale{top:calc(var(--hdr,64px) + 5vh);left:6vw;right:6vw;bottom:auto}}

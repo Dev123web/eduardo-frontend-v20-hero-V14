@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzeria Eduardo — dal 1969, Taranto</title>
+<meta name="description" content="Pizzeria Eduardo, Taranto, dal 1969. Una nuova veste. Stesso sapore. Prenota un tavolo o ordina d'asporto.">
+<link rel="preload" href="assets/img/logo.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/fonts/zodiak-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/b-index.css">
+<script>(function(){var d=document.documentElement;try{history.scrollRestoration="manual"}catch(e){}try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("ld","rv");if(sessionStorage.getItem("eduardo-intro"))d.classList.add("ld-corto")}}catch(e){}})()</script>
+</head>
+<body>
+
+<!-- intro: vedi loader.js. Nascosto da CSS senza JS e con reduced-motion -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__centro">
+    <img class="loader__logo" src="assets/img/logo.webp" alt="" width="640" height="227" decoding="async" fetchpriority="high">
+    <svg class="loader__pizza" viewBox="0 0 100 100" aria-hidden="true"></svg>
+  </div>
+  <svg class="loader__salsa" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path id="salsaBordo" fill="#c4281a" d=""/>
+    <path id="salsaCorpo" fill="#b4160c" d=""/>
+  </svg>
+  <!-- stessa composizione in bianco, visibile solo dentro la salsa (loader.js): il logo non sparisce mai -->
+  <div class="loader__bianco" id="loaderBianco"></div>
+</div>
+
+<!-- definizioni condivise dei disegni SVG della pizza -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="gDough" cx="50%" cy="46%" r="55%"><stop offset="0" stop-color="#f6dca6"/><stop offset=".72" stop-color="#e9bf7a"/><stop offset=".92" stop-color="#d49b4d"/><stop offset="1" stop-color="#b6752c"/></radialGradient>
+    <radialGradient id="gSauce" cx="50%" cy="46%" r="55%"><stop offset="0" stop-color="#e2492d"/><stop offset=".62" stop-color="#c52c18"/><stop offset="1" stop-color="#97160a"/></radialGradient>
+    <radialGradient id="gCheese" cx="40%" cy="36%" r="70%"><stop offset="0" stop-color="#fffbf1"/><stop offset=".7" stop-color="#f8ebc9"/><stop offset="1" stop-color="#ead29b"/></radialGradient>
+    <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58a03a"/><stop offset="1" stop-color="#2f6a22"/></linearGradient>
+    <radialGradient id="gOil" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff2b0" stop-opacity=".55"/><stop offset="1" stop-color="#f0b830" stop-opacity=".12"/></radialGradient>
+  </defs>
+</svg>
+
+<header class="testata">
+  <a class="testata__logo" href="#top" aria-label="Pizzeria Eduardo, dal 1969, torna all'inizio"><img alt="Pizzeria Eduardo dal 1969" src="assets/img/logo.webp" width="169" height="60" decoding="sync" fetchpriority="high"></a>
+  <nav class="testata__nav" id="testataNav" aria-label="Pagine del sito">
+    <a href="#top">Home</a>
+    <a href="chi-siamo.html">Chi siamo</a>
+    <a href="menu.html">Menu</a>
+    <a href="blog.html">Diario</a>
+    <a href="contatti.html">Contatti</a>
+  </nav>
+  <div class="testata__destra">
+    <a class="btn" data-tel href="tel:+390997399139">Prenota</a>
+    <button class="testata__apri" id="testataApri" type="button" aria-label="Apri il menu di navigazione" aria-expanded="false" aria-controls="testataNav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" data-tema="chiaro" aria-label="Pizzeria Eduardo">
+  <!-- Hero V9. Livelli: pannelli materici (farina / forno / tavola) - numerazione delle fasi - farina sul fondo - prodotto (canvas)
+       - farina in primo piano - annotazioni a mano (SVG in coordinate di scena) - fascia del pomodoro (raccordo in asse) - testi HTML -->
+  <div class="hero__corsa" id="heroCorsa">
+    <div class="hero__scena" id="heroScena">
+      <div class="hero__pannello hero__pannello--gesto" id="pnGesto"><i class="hero__grana"></i></div>
+      <div class="hero__pannello hero__pannello--fuoco" id="pnFuoco">
+        <div class="hero__ambra" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="hero__forno" id="forno" aria-hidden="true">
+          <div class="hero__brace" id="brace"></div>
+          <img class="hero__forno-fondo" id="fornoFondo" alt="" decoding="async">
+          <canvas class="hero__prod hero__prod--dentro" id="heroProdDentro"></canvas>
+          <img class="hero__forno-fronte" id="fornoFronte" alt="" decoding="async">
+        </div>
+      </div>
+      <div class="hero__pannello hero__pannello--tavola" id="pnTavola"><i class="hero__grana"></i><div class="hero__tovaglietta" id="tovaglietta" aria-hidden="true"></div></div>
+
+      <div class="hero__numero" id="numero" aria-hidden="true"><span>01</span><span>02</span><span>03</span></div>
+      <canvas class="hero__polvere hero__polvere--dietro" id="polvereDietro" aria-hidden="true"></canvas>
+      <canvas class="hero__prod hero__prod--fuori" id="heroProd" aria-hidden="true"></canvas>
+      <canvas class="hero__polvere hero__polvere--davanti" id="polvereDavanti" aria-hidden="true"></canvas>
+
+      <svg class="hero__note" id="note" viewBox="0 0 1916 1080" aria-hidden="true">
+        <g class="nota" data-nota="mano"><path d="M1170 300 C1080 240 1010 200 960 182"/><text x="770" y="168">stesa a mano</text></g>
+        <g class="nota" data-nota="pomodoro"><path d="M960 720 C900 800 860 850 790 878"/><text x="560" y="892">pomodoro</text></g>
+        <g class="nota" data-nota="fiordilatte"><path d="M1330 300 C1420 210 1500 190 1590 186"/><text x="1600" y="194">fiordilatte</text></g>
+        <g class="nota" data-nota="basilico"><path d="M1640 520 C1720 560 1760 600 1790 650"/><text x="1700" y="690">basilico</text></g>
+        <g class="nota" data-nota="cornicione"><path d="M1610 760 C1680 820 1720 850 1760 862"/><text x="1530" y="905">il cornicione cresce</text></g>
+      </svg>
+
+      <p class="hero__ingr" id="testoIngr" aria-hidden="true"><span>Pomodoro,</span> <span>fiordilatte,</span> <span><em>basilico.</em></span></p>
+      <div class="hero__fascia" id="fascia" aria-hidden="true">
+        <span class="hero__fascia-testo">Pomodoro, <em>fiordilatte,</em> basilico.</span>
+      </div>
+
+      <div class="hero__sigillo" id="sigillo" aria-hidden="true">
+        <svg viewBox="0 0 160 160">
+          <defs><path id="sigilloCerchio" d="M80,80 m-57,0 a57,57 0 1,1 114,0 a57,57 0 1,1 -114,0"/></defs>
+          <circle class="fondo" cx="80" cy="80" r="79"/>
+          <g class="giro"><text><textPath href="#sigilloCerchio" textLength="356" lengthAdjust="spacing">PIZZERIA EDUARDO &middot; VIA JAPIGIA &middot; TARANTO &middot;</textPath></text></g>
+          <text class="dal" x="80" y="71" text-anchor="middle">dal</text>
+          <text class="anno" x="80" y="100" text-anchor="middle">1969</text>
+        </svg>
+      </div>
+
+      <div class="hero__testo hero__testo--uno" id="testoUno">
+        <p class="hero__occhiello"><b>01</b> &mdash; L&rsquo;impasto</p>
+        <h1 class="hero__titolo"><span class="parola"><span>Mani,</span></span><br><span class="parola"><span>farina,</span></span><br><em class="parola"><span>tempo.</span></em></h1>
+        <p class="hero__sotto">Dal 1969 in via Japigia, a Taranto. Ogni pizza stesa a mano, una alla volta.</p>
+        <div class="hero__azione">
+          <a class="btn" data-tel href="tel:+390997399139">Prenota un tavolo</a>
+          <a class="hero__link" href="menu.html">Il menu</a>
+        </div>
+      </div>
+      <div class="hero__testo hero__testo--due hero__testo--chiaro" id="testoGesto" inert hidden></div>
+      <div class="hero__testo hero__testo--centro" id="testoFuoco" inert>
+        <p class="hero__occhiello"><b>02</b> &mdash; Il forno</p>
+        <h2 class="hero__h2">Il calore fa <em>il resto.</em></h2>
+        <p class="hero__sotto">Il cornicione cresce, il fiordilatte fonde, la pizza si dora.</p>
+      </div>
+      <div class="hero__testo hero__testo--destra" id="testoTavola" inert>
+        <p class="hero__occhiello"><b>03</b> &mdash; La tavola</p>
+        <h2 class="hero__h2">Dal forno <em>al tuo piatto.</em></h2>
+      </div>
+      <div class="hero__testo hero__testo--finale" id="testoFinale" inert>
+        <h2 class="hero__h2">La tua tavola <em>&egrave; pronta.</em></h2>
+        <div class="hero__azione">
+          <a class="btn btn--chiaro" data-tel href="tel:+390997399139">Prenota un tavolo</a>
+        </div>
+      </div>
+      <ol class="hero__fasi" id="fasi" aria-hidden="true"><li>L&rsquo;impasto</li><li>Il forno</li><li>La tavola</li></ol>
+      <div class="hero__scorri" id="scorri" aria-hidden="true"><i></i>Scorri</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ================= MENU ================= -->
+<section class="menu" id="menu" data-tema="chiaro" aria-labelledby="menuTitolo">
+  <div class="menu__testa">
+    <div data-reveal-group>
+      <p class="kicker" data-reveal="label">Il menu</p>
+      <h2 class="menu__titolo" id="menuTitolo" data-reveal="heading">Quello che esce dal forno</h2>
+    </div>
+    <div class="menu__cat" id="menuTab" role="tablist" aria-label="Categorie del menu"></div>
+  </div>
+  <div class="menu__scena" id="menuScena">
+    <ol class="menu__indice" id="menuIndice" aria-label="Piatti della categoria"></ol>
+    <figure class="menu__foto" id="menuFoto"></figure>
+    <div class="menu__scheda" id="menuScheda" aria-live="polite">
+      <p class="menu__num" id="menuNum"></p>
+      <h3 class="menu__nome"><span id="menuNome"></span></h3>
+      <p class="menu__ingr" id="menuIngr"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FUOCO: due scene cinematografiche (pin su desktop, sequenza naturale su mobile). Vedi fuoco.js ================= -->
+<section class="fuoco" id="fuoco" data-tema="scuro" aria-label="Dalla farina al forno">
+  <div class="fuoco__scena" id="fuocoScena">
+    <div class="fuoco__sc fuoco__sc--1" id="fuocoSc1">
+      <figure class="fuoco__fig"><div class="fuoco__ph" data-media="impasto"></div></figure>
+      <h2 class="fuoco__titolo">Farina, acqua e tempo.</h2>
+    </div>
+    <div class="fuoco__sc fuoco__sc--2" id="fuocoSc2">
+      <figure class="fuoco__fig"><div class="fuoco__ph" id="fuocoVideo" data-media="cottura"></div></figure>
+      <h2 class="fuoco__titolo">Il resto lo fa il forno.</h2>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORIA: anteprima orizzontale, due tappe; timeline completa in Chi siamo ================= -->
+<section class="storia storia--breve" id="storia" data-tema="chiaro" aria-labelledby="storiaTitolo">
+  <h2 class="storia__titolo-breve" id="storiaTitolo">Le nostre radici</h2>
+  <div class="storia__scena" id="storiaScena">
+    <div class="storia__pista" id="storiaPista">
+      <article class="tappa" aria-label="1969, Le origini" data-anno="1969">
+        <figure class="tappa__foto tappa__foto--tipo" aria-hidden="true"><span class="tappa__tipo"><b>Via Japigia, 40.</b></span></figure>
+        <div class="tappa__colonna"><div class="tappa__anno" aria-hidden="true"><span><i>1</i></span><span><i>9</i></span><span><i>6</i></span><span><i>9</i></span></div>
+          <div class="tappa__testo"><h3>Dove tutto comincia.</h3><p>Una storia che nasce a Taranto, tra farina, impasto e passione.</p><a class="btn" href="chi-siamo.html">Scopri la nostra storia</a></div></div>
+      </article>
+      <article class="tappa" aria-label="Oggi, La storia continua" data-anno="Oggi">
+        <figure class="tappa__foto"><img src="assets/media/shooting/sala-verde.webp" alt="La sala rinnovata, con le poltroncine verdi" loading="lazy" decoding="async"></figure>
+        <div class="tappa__colonna"><div class="tappa__anno" aria-hidden="true"><span><i>O</i></span><span><i>g</i></span><span><i>g</i></span><span><i>i</i></span></div>
+          <div class="tappa__testo"><h3>La storia continua.</h3><p>Il piacere di ritrovarsi, condividere e mangiare una buona pizza.</p><a class="btn" href="chi-siamo.html">Scopri la nostra storia</a></div></div>
+      </article>
+    </div>
+    <div class="storia__comandi" id="storiaComandi"><ol class="storia__anni" id="storiaAnni" aria-label="Vai alla tappa"></ol><div class="storia__barra" aria-hidden="true"><i id="storiaBarra"></i></div></div>
+  </div>
+</section>
+
+<!-- ================= LE COSE BELLE SI CONDIVIDONO ================= -->
+<section class="esp" id="esperienza" data-tema="chiaro" aria-labelledby="espTitolo">
+  <div class="esp__griglia" id="espGriglia">
+    <h2 class="esp__titolo" id="espTitolo" data-reveal="heading">Le cose belle si condividono.</h2>
+    <p class="esp__testo" data-reveal="text">Una pizza al centro, qualcuno con cui dividerla. Al tavolo o da portare a casa, il resto viene da solo.</p>
+  </div>
+</section>
+
+<div class="onda onda--rosso-su-impasto" data-colata="su" data-tema="chiaro" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#b4160c" d="M0,60 C120,10 240,10 360,45 C480,80 600,80 720,45 C840,10 960,10 1080,45 C1200,80 1320,80 1440,40 L1440,90 L0,90 Z"/></svg></div>
+
+<!-- ================= PRENOTA ================= -->
+<section class="prenota" id="prenota" data-tema="rosso" aria-labelledby="prenotaTitolo">
+  <div class="prenota__testa" data-reveal-group>
+    <div>
+      <p class="kicker" data-reveal="label">Ti aspettiamo</p>
+      <h2 class="prenota__titolo" id="prenotaTitolo" data-reveal="heading">Ci vediamo a tavola.</h2>
+    </div>
+    <p class="prenota__lead" data-reveal="text">Un tavolo per stasera oppure la pizza pronta da portare via: basta una telefonata.</p>
+  </div>
+  <div class="prenota__blocchi">
+    <a class="blocco" data-tel data-reveal="image" data-from="basso" href="tel:+390997399139">
+      <span class="blocco__foto" data-cta-parallax><img data-prenota="tavolo" alt="" loading="lazy" decoding="async" draggable="false"></span>
+      <span class="blocco__etichetta">Al locale</span>
+      <span class="blocco__corpo">
+        <span class="blocco__titolo">Prenota un tavolo</span>
+        <span class="blocco__testo">Per cena o per pranzo: ti teniamo il posto.</span>
+        <span class="blocco__tel"><span data-tel-testo>099 739 9139</span><span class="blocco__freccia"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8"/></svg></span></span>
+      </span>
+    </a>
+    <a class="blocco blocco--sfalsato" data-tel data-reveal="image" data-from="basso" href="tel:+390997399139">
+      <span class="blocco__foto" data-cta-parallax><img data-prenota="asporto" alt="" loading="lazy" decoding="async" draggable="false"></span>
+      <span class="blocco__etichetta">Da portare via</span>
+      <span class="blocco__corpo">
+        <span class="blocco__titolo">Ordina d'asporto</span>
+        <span class="blocco__testo">Chiami, ordini e la trovi pronta quando arrivi.</span>
+        <span class="blocco__tel"><span data-tel-testo>099 739 9139</span><span class="blocco__freccia"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8"/></svg></span></span>
+      </span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- onda rosso -> farina: stessa superficie del footer (nessuna linea di giunzione) -->
+<div class="onda onda--chiusura" data-colata="giu" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0 L1440,0 L1440,40 C1320,80 1200,80 1080,45 C960,10 840,10 720,45 C600,80 480,80 360,45 C240,10 120,10 0,60 Z"/></svg></div>
+
+<footer class="piede" id="contatti" data-tema="chiaro">
+  <div class="piede__dentro" data-reveal-group data-reveal-start="top 90%">
+    <p class="piede__sigla" data-reveal="text">Pizzeria Eduardo. Dal 1969, a Taranto.</p>
+    <div class="piede__info">
+      <div data-reveal="text"><h3>Dove</h3><a id="infoDove" target="_blank" rel="noopener" href="#">Via Japigia, 40<br>74121 Taranto</a></div>
+      <div data-reveal="text"><h3>Telefono</h3><a data-tel href="tel:+390997399139" data-tel-testo>099 739 9139</a><small>Prenotazioni e asporto</small></div>
+      <div data-reveal="text"><h3>Orari</h3><p id="infoOrari">Orari in aggiornamento</p><small>Contattaci per gli orari di apertura.</small></div>
+    </div>
+  </div>
+  <!-- marchio monumentale: tre copie dello stesso logo originale (base tenue, rosso pieno, luce) -->
+  <div class="piede__marchio" id="piedeMarchio" role="img" aria-label="Pizzeria Eduardo, dal 1969">
+    <img class="piede__l piede__l--base" src="assets/img/logo-marchio.webp" alt="" width="1536" height="544" draggable="false" decoding="async" loading="lazy">
+    <span class="piede__spot piede__spot--pieno"><img src="assets/img/logo-marchio-hover.webp" alt="" width="1536" height="544" draggable="false" decoding="async" loading="lazy"></span>
+  </div>
+  <div class="piede__riga"><span>© 2026 Pizzeria Eduardo · Via Japigia 40, Taranto</span><a href="#top">Torna su</a></div>
+</footer>
+
+<!-- barra fissa mobile -->
+<div class="dock" id="dock">
+  <a class="btn" data-tel href="tel:+390997399139">Prenota</a>
+  <a class="btn btn--vuoto" data-tel href="tel:+390997399139">Asporto</a>
+</div>
+
+<script defer src="assets/vendor/gsap.min.js"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+<script defer src="assets/vendor/lenis.min.js"></script>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/media-config.js"></script>
+<script defer src="assets/js/pizza-svg.js"></script>
+<script defer src="assets/js/sequenza.js"></script>
+<script defer src="assets/js/smooth.js"></script>
+<script defer src="assets/js/animazioni.js"></script>
+<script defer src="assets/js/colata.js"></script>
+<script defer src="assets/js/menu.js"></script>
+<script defer src="assets/js/fuoco.js"></script>
+<script defer src="assets/js/storia.js"></script>
+<script defer src="assets/js/esperienza.js"></script>
+<script defer src="assets/js/loader.js"></script>
+<script defer src="assets/js/piede.js"></script>
+<script defer src="assets/js/hero.js"></script>
+<script defer src="assets/js/orfane.js"></script>
+<script defer src="assets/js/main.js"></script>
+</body>
+</html>

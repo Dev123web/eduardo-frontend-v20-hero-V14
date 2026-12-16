@@ -1,0 +1,138 @@
+/* PAGINA «CHI SIAMO»: hero farina con titolo centrale e due foto ai lati · storia (componente storia.css/js della home, pin orizzontale) · manifesto a fasce parallele su impasto · metodo in tre blocchi · CTA fotografica.
+   Solo token di tokens.css (palette, Zodiak/Satoshi, spaziature, bottoni, header, onde .onda, footer piede.css). Nessun scontorno: foto in crop editoriali, contenitori puliti.
+   Base = layout verticale (senza JS, mobile, reduced-motion). Il pin orizzontale (desktop) lo attiva chisiamo.js con .cs-storia--orizz. */
+.chi-siamo{--cs-h1:clamp(2.875rem,1.2rem + 6.4vw,8.75rem);   /* H1: 46px mobile · ~111px a 1440 · tetto 140px */
+  --cs-h2:clamp(2.25rem,1.1rem + 5vw,6rem);                   /* H2: 36-48 mobile · 64-96 desktop */
+  --cs-narr:clamp(1.25rem,1.1rem + .5vw,1.625rem);   /* paragrafi narrativi: 20-26 */
+  --cs-superficie:var(--farina)}                              /* UNICA superficie chiara della pagina: hero, storia, manifesto, collage */
+body.chi-siamo{background:var(--cs-superficie)}            /* paragrafi narrativi: 20-26 */
+/* foto con parallasse interno: il wrapper si muove (GSAP), l'immagine dentro resta libera per la rivelazione di animazioni.js */
+.cs-px{position:absolute;left:0;right:0;top:-9%;height:118%;display:block}
+.cs-px img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ---------- 1 · HERO ---------- */
+.cs-hero{position:relative;min-height:min(54svh,620px);overflow:hidden;background:var(--rosso);color:var(--farina);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:clamp(4px,.8vw,16px);padding:calc(var(--hdr) + clamp(40px,7.5vh,110px)) var(--pad-x) clamp(12px,2vh,24px)}
+.cs-hero{padding-inline:max(var(--pad-x),calc((100% - 1560px) / 2))}
+.cs-hero .kicker{color:var(--farina);opacity:.9}
+.cs-hero__titolo em{color:var(--impasto)}
+.onda--hero{background:var(--farina)}
+.cs-hero__centro{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center}
+.cs-hero__titolo{margin:var(--gap-label) 0 0;font-size:var(--cs-h1);line-height:.96;letter-spacing:-.035em}
+.cs-hero__f{position:relative;margin:0;width:clamp(150px,17vw,300px);aspect-ratio:4/5;overflow:hidden;background:rgba(243,233,215,.14);will-change:transform}
+.cs-hero__f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cs-hero__f--sx{margin-left:calc(var(--pad-x) * -.35);margin-right:clamp(-40px,-2vw,0px);justify-self:start;align-self:end;border-radius:var(--r-media)}
+.cs-hero__f--dx{margin-right:calc(var(--pad-x) * -.35);margin-left:clamp(-40px,-2vw,0px);justify-self:end;align-self:start;border-radius:var(--r-media);margin-top:clamp(0px,1vh,16px)}
+
+/* ---------- 2 · INTRO + STORIA: componente della home sulla superficie unica ---------- */
+.chi-siamo .storia{background:var(--cs-superficie);padding-top:0}   /* niente luci radiali: una sola superficie */
+.chi-siamo .storia--orizz::before{display:none}   /* il bordo ondulato serve solo sopra la striscia scura della home */
+.chi-siamo .storia--orizz .storia__apertura{width:min(34vw,560px)}   /* apertura stretta: niente scroll vuoto prima della prima tappa */
+.cs-intro{position:relative;text-align:center;padding:clamp(2.5rem,4.5vw,5rem) var(--pad-x) clamp(1rem,2vw,2.5rem);z-index:2}
+@media (min-width:901px){.cs-intro{display:flex;flex-direction:column;justify-content:center;padding-top:clamp(1rem,2vw,3rem);padding-bottom:clamp(1rem,2vw,2.5rem)}}
+
+.cs-pill img{display:block;width:100%;height:100%;object-fit:cover}
+.cs-intro__blocco{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+.cs-intro__testo{position:relative;margin:0 auto;max-width:100%;font:400 clamp(1.5rem,1rem + 1.9vw,3.25rem)/1.4 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.cs-pill{display:inline-block;height:.98em;margin:0 .06em;vertical-align:-.14em;border-radius:.5em;overflow:hidden;background:rgba(41,33,28,.08)}
+.cs-pill img{display:block;width:100%;height:100%;object-fit:cover}
+.cs-pill--a{width:2.2em;transform:rotate(-3deg)}
+.cs-pill--b{width:1.5em;height:1.12em;vertical-align:-.2em;transform:rotate(2.5deg)}
+.cs-pill--c{width:2em;transform:rotate(-2deg) translateY(-.03em)}
+.cs-pill--d{width:1.7em;height:1.1em;vertical-align:-.18em;transform:rotate(3deg)}
+.cs-pill--e{width:2.4em;transform:rotate(-2.5deg)}
+.nb{white-space:nowrap}
+.cs-riga{display:inline}
+.cs-riga__in{display:inline}
+/* segni artigianali tono su tono e inserti fotografici fuori asse: collage ai lati del testo (solo desktop) */
+.cs-segno{position:absolute;display:block;color:var(--rosso);opacity:.1;pointer-events:none}
+.cs-segno svg{display:block;width:100%;height:auto}
+.cs-segno--basilico{left:-30%;top:-18%;width:clamp(70px,8vw,170px)}
+.cs-segno--basilico svg{transform:rotate(-24deg)}
+.cs-segno--fetta{right:-28%;bottom:-18%;left:auto;width:clamp(90px,12vw,250px)}
+.cs-segno--fetta svg{transform:rotate(14deg)}
+@media (min-width:901px){.cs-riga{display:block;overflow:hidden;padding:.12em 0;margin:-.12em 0}.cs-riga__in{display:inline-block}}
+
+/* ---------- 3 · MANIFESTO + COLLAGE: stessa superficie farina, nessuna onda ---------- */
+.cs-man{position:relative;background:var(--cs-superficie);color:var(--forno);overflow:hidden;padding:clamp(5rem,9vw,9.5rem) 0 var(--sec-y)}
+.cs-man__titolo{display:block;font-size:var(--cs-h2);line-height:1;letter-spacing:-.03em}
+/* due fasce PARALLELE (stessa inclinazione, mai incrociate), distanza verticale fissa: una piena rossa, una solo testo rosso sul fondo */
+.cs-man__bande{display:flex;flex-direction:column;gap:clamp(.3em,.9vw,.55em);width:120vw;margin-left:-10vw;padding:.3em 0;font-size:.86em;rotate:-3.5deg}
+.cs-banda{display:block;overflow:hidden;padding:.14em 0 .2em}
+.cs-banda__fila{display:flex;width:max-content;gap:.5em;white-space:nowrap;will-change:transform}
+.cs-banda__fila>span{display:inline-flex;align-items:center;gap:.5em}
+.cs-banda__fila>span::after{content:"";width:.15em;height:.15em;border-radius:50%;background:currentColor}
+.cs-banda--pieno{background:var(--rosso);color:var(--farina)}
+.cs-banda--linea{background:#fff;color:var(--rosso)}
+.cs-man__scena{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2vw;row-gap:clamp(24px,3vw,48px);margin-top:clamp(5rem,9vw,9.5rem);padding:0 var(--pad-x);align-items:start}
+.cs-man__f{position:relative;margin:0;overflow:hidden;border-radius:var(--r-media);background:rgba(41,33,28,.08);will-change:transform}
+.cs-man__f--1{grid-column:1/8;grid-row:1/3;aspect-ratio:3/2}
+.cs-man__testo{grid-column:9/13;grid-row:1;align-self:end}
+.cs-man__lead{margin-top:var(--gap-label);font:var(--peso-display) clamp(1.5rem,1.1rem + 1.6vw,2.5rem)/1.12 var(--display);letter-spacing:var(--ls-h3);text-wrap:balance}
+.cs-man__f--2{grid-column:9/12;grid-row:2;aspect-ratio:1;align-self:end}
+
+/* ---------- 4 · METODO: unica sezione rossa, tre cartellini fotografici farina ---------- */
+.cs-metodo{position:relative;background:var(--rosso);color:var(--farina);padding:var(--sec-y) var(--pad-x) calc(var(--sec-y) * .9);overflow:hidden}
+.cs-metodo .kicker{color:var(--farina);opacity:.85}
+.cs-metodo__titolo{margin:var(--gap-label) 0 0;font-size:var(--cs-h2);color:var(--farina);max-width:9em}
+.cs-metodo__blocchi{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,40px);margin-top:calc(var(--gap-blocchi) + 28px);padding:0 clamp(0px,1.5vw,24px);align-items:start}
+.cs-blocco{position:relative}
+.cs-blocco:nth-child(2){margin-top:clamp(0px,3vw,48px);z-index:2}
+.cs-blocco__in{position:relative;display:flex;flex-direction:column;padding:clamp(28px,2.6vw,40px) clamp(20px,2vw,32px) clamp(28px,2.6vw,40px);min-height:clamp(280px,25vw,370px);border-radius:var(--r-media);border:2px solid var(--farina);box-shadow:0 14px 22px -20px rgba(41,10,6,.45);
+  background:var(--farina);color:var(--forno);--linea:rgba(41,33,28,.2);transform:rotate(var(--r,0deg));transition:transform .7s var(--ease)}
+.cs-blocco:nth-child(1) .cs-blocco__in{background:var(--impasto)}
+.cs-blocco:nth-child(2) .cs-blocco__in{background:var(--basilico);color:var(--farina);--linea:rgba(243,233,215,.28)}
+/* label e filetto allo stesso posto in tutti i cartellini; la foto tonda sporge dall'angolo come un adesivo */
+.cs-blocco__label{font-size:var(--fs-label);font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0}
+.cs-blocco__titolo{margin-top:clamp(18px,1.9vw,28px);padding-bottom:.45em;border-bottom:1px solid var(--linea);font-size:clamp(1.625rem,1.1rem + 1.25vw,2.375rem);line-height:1.08;letter-spacing:-.02em;max-width:9em}
+.cs-blocco__testo{margin-top:.85em;max-width:19em;font-size:1.1875rem;line-height:1.45}
+.cs-blocco__foto{position:absolute;top:calc(clamp(84px,8.4vw,128px) / -2);right:clamp(14px,2vw,28px);margin:0;width:clamp(84px,8.4vw,128px);aspect-ratio:1;overflow:hidden;border-radius:50%;border:3px solid var(--farina);background:var(--farina);box-shadow:0 8px 14px -10px rgba(41,10,6,.5);transform:rotate(calc(var(--r,0deg) * -3))}
+@media (hover:hover){.cs-blocco__in:hover{transform:rotate(0deg) translateY(-8px)}}
+
+/* ---------- 5 · CTA FOTOGRAFICA ---------- */
+.cs-cta{position:relative;isolation:isolate;overflow:hidden;color:var(--farina);min-height:clamp(580px,47vw,680px);display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(5rem,8vw,7rem) var(--pad-x);background:var(--rosso)}
+.cs-cta__foto{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.cs-cta__foto img{transform-origin:50% 50%;object-position:50% 55%}
+/* overlay localizzato: solo dietro il testo (a sinistra), il resto della foto resta luminoso */
+.cs-cta::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 62% 70% at 50% 50%,rgba(41,33,28,.5) 0%,rgba(41,33,28,.3) 55%,rgba(41,33,28,.12) 100%)}
+.cs-cta .kicker{color:var(--farina);opacity:.9}
+.cs-cta__titolo{margin:var(--gap-label) 0 var(--gap-titolo);font-size:clamp(2.875rem,1.4rem + 5.4vw,7rem);line-height:.98;letter-spacing:-.035em;color:var(--farina)}
+.cs-cta__azioni{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 16px}
+.cs-cta .btn{padding:1.05em 1.9em}
+
+
+.cs-cta__onda{position:absolute;left:0;right:0;z-index:2;background:transparent;margin:0}
+.cs-cta__onda path{fill:var(--farina)}
+.cs-cta__onda--alto path{fill:var(--rosso)}
+.cs-cta__onda--alto{top:-1px}
+.cs-cta__onda--basso{bottom:-1px}
+
+/* ---------- mobile e tablet ---------- */
+@media (max-width:900px){
+  .cs-hero{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-items:start;row-gap:clamp(28px,5vh,48px);padding-top:calc(var(--hdr) + 32px);min-height:0}
+  .cs-hero__centro{grid-column:1/-1;grid-row:1}
+  .cs-hero__f{width:100%}
+  .cs-hero__f--sx{grid-row:2;align-self:start;margin:0}
+  .cs-hero__f--dx{grid-row:2;margin:clamp(28px,8vw,56px) 0 0}
+  .cs-man__bande{rotate:-4deg;font-size:.9em}
+  .cs-segno--basilico{left:-2%;top:-10%;width:72px}
+  .cs-segno--fetta{right:-2%;bottom:-4%;width:76px}
+  .cs-man__scena{grid-template-columns:1fr;row-gap:var(--s-6)}
+  .cs-man__f--1,.cs-man__testo,.cs-man__f--2{grid-column:1;grid-row:auto}
+  .cs-man__f--2{aspect-ratio:4/3}
+  .cs-man__testo{order:-1}
+  .cs-metodo__blocchi{grid-template-columns:1fr;gap:clamp(52px,14vw,72px);padding:0}
+  .cs-blocco:nth-child(n){margin-top:0}
+  .cs-blocco:nth-child(even) .cs-blocco__in{margin-left:4%}
+  .cs-blocco:nth-child(odd) .cs-blocco__in{margin-right:4%}
+  .cs-blocco__in{min-height:0}
+  .cs-blocco__foto{width:84px;top:-42px}
+  .cs-cta{min-height:clamp(440px,120vw,520px);padding-top:clamp(4rem,16vw,5.5rem);padding-bottom:clamp(4rem,16vw,5.5rem)}
+  .cs-cta::before{background:radial-gradient(ellipse 90% 70% at 50% 50%,rgba(41,33,28,.55) 0%,rgba(41,33,28,.32) 60%,rgba(41,33,28,.15) 100%)}
+  .cs-cta__foto img{object-position:55% 50%}
+}
+
+/* V6: la hero rossa richiede un titolo bianco, anche dopo lo split GSAP. */
+.chi-siamo .cs-hero .cs-hero__titolo,.chi-siamo .cs-hero .cs-hero__titolo em{color:#fff}
+
+/* V7 */
+.cs-cta__foto [data-cta-parallax]{top:-8%;height:116%}.cs-cta__foto img{transform:none}

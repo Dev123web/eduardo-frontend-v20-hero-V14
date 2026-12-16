@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi siamo — Pizzeria Eduardo, dal 1969, Taranto</title>
+<meta name="description" content="Pizzeria Eduardo, Taranto, dal 1969. Mani in pasta, tempo e fuoco: la nostra storia e il nostro modo di fare la pizza.">
+<link rel="preload" href="assets/fonts/zodiak-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/b-chi-siamo.css">
+<script>(function(){var d=document.documentElement;try{history.scrollRestoration="manual"}catch(e){}try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("rv")}catch(e){}})()</script>
+</head>
+<body class="chi-siamo">
+
+<header class="testata">
+  <a class="testata__logo" href="index.html" aria-label="Pizzeria Eduardo, dal 1969, torna alla home"><img alt="Pizzeria Eduardo dal 1969" src="assets/img/logo.webp" width="169" height="60" decoding="sync" fetchpriority="high"></a>
+  <nav class="testata__nav" id="testataNav" aria-label="Pagine del sito">
+    <a href="index.html">Home</a>
+    <a href="chi-siamo.html" aria-current="page">Chi siamo</a>
+    <a href="menu.html">Menu</a>
+    <a href="blog.html">Diario</a>
+    <a href="contatti.html">Contatti</a>
+  </nav>
+  <div class="testata__destra">
+    <a class="btn" data-tel href="tel:+390997399139">Prenota</a>
+    <button class="testata__apri" id="testataApri" type="button" aria-label="Apri il menu di navigazione" aria-expanded="false" aria-controls="testataNav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= 1 · HERO: titolo centrale, due fotografie ai lati (crop editoriali, niente scontorni) ================= -->
+<section class="cs-hero" id="csHero" data-tema="rosso" data-reveal-group data-reveal-start="top 100%" aria-labelledby="csHeroTitolo">
+  <!-- FOTO PROVVISORIE (stock): sostituire con scatti propri 4:5 verticali. Vedi PLACEHOLDER.md -->
+  <figure class="cs-hero__f cs-hero__f--sx" data-reveal="image" data-from="basso" data-parallax=".6"><img src="assets/media/shooting/pizzaiolo-sorriso.webp" alt="Il pizzaiolo di Eduardo sorride davanti al forno" width="1000" height="1250" decoding="async" fetchpriority="high" data-placeholder="foto provvisoria"></figure>
+  <div class="cs-hero__centro">
+    <p class="kicker" data-reveal="label">Pizzeria Eduardo · Taranto</p>
+    <h1 class="cs-hero__titolo" id="csHeroTitolo" data-reveal="heading">Mani in pasta,<br>dal <em>1969.</em></h1>
+  </div>
+  <figure class="cs-hero__f cs-hero__f--dx" data-reveal="image" data-from="alto" data-parallax="-.6"><img src="assets/media/shooting/pizzaioli-banco.webp" alt="Due pizzaioli ridono appoggiati al banco" width="1000" height="1250" decoding="async" fetchpriority="high" data-placeholder="foto provvisoria"></figure>
+</section>
+
+<div class="onda onda--hero" data-colata="giu" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#b4160c" d="M0,0 L1440,0 L1440,40 C1320,80 1200,80 1080,45 C960,10 840,10 720,45 C600,80 480,80 360,45 C240,10 120,10 0,60 Z"/></svg></div>
+
+
+<!-- ================= 2 · LA NOSTRA STORIA: componente storia.js/css della home (timeline orizzontale con pin), alimentato da data.js. Le tappe 1978-2019 sono SEGNAPOSTO da verificare (PLACEHOLDER.md) ================= -->
+<section class="storia" id="storia" data-tema="chiaro" aria-labelledby="storiaTitolo">
+  <!-- raccordo hero -> timeline: breve introduzione centrale, sulla stessa superficie farina -->
+  <div class="cs-intro" data-reveal-group data-reveal-start="top 82%">
+    <div class="cs-intro__blocco">
+      <span class="cs-segno cs-segno--basilico" data-parallax="-.4"><svg viewBox="-60 -136 120 150" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 0 C-44 -34 -40 -92 0 -124 C40 -92 44 -34 0 0Z"/><path d="M0 8 L0 -114"/><path d="M0 -30 L-22 -48 M0 -30 L22 -48 M0 -58 L-24 -78 M0 -58 L24 -78 M0 -86 L-16 -100 M0 -86 L16 -100"/></svg></span>
+      <span class="cs-segno cs-segno--fetta" data-parallax=".35"><svg viewBox="0 0 220 240" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M110 232 L24 52 C70 18 150 18 196 52 Z"/><path d="M24 52 C70 28 150 28 196 52"/><circle cx="104" cy="92" r="13"/><circle cx="142" cy="122" r="11"/><circle cx="92" cy="150" r="10"/><path d="M118 176 C124 164 134 160 142 164"/></svg></span>
+      <p class="cs-intro__testo"><span class="cs-riga">La pizza <span class="cs-pill cs-pill--a" aria-hidden="true"><img src="assets/media/chi-siamo/hero-fetta.webp" alt="" loading="lazy" decoding="async"></span> è il nostro modo</span> <span class="cs-riga">di raccontare <span class="cs-pill cs-pill--b" aria-hidden="true"><img src="assets/media/shooting/squadra.webp" alt="" loading="lazy" decoding="async"></span> chi siamo.</span> <span class="cs-riga">Una storia fatta di mani <span class="nb"><span class="cs-pill cs-pill--c" aria-hidden="true"><img src="assets/media/shooting/pizzaiolo-forno.webp" alt="" loading="lazy" decoding="async"></span>,</span></span> <span class="cs-riga">esperienza <span class="cs-pill cs-pill--d" aria-hidden="true"><img src="assets/media/shooting/banco-logo.webp" alt="" loading="lazy" decoding="async"></span> e persone <span class="nb"><span class="cs-pill cs-pill--e" aria-hidden="true"><img src="assets/media/shooting/abbraccio.webp" alt="" loading="lazy" decoding="async"></span>.</span></span></p>
+    </div>
+  </div>
+  <div class="storia__scena" id="storiaScena">
+    <div class="storia__pista" id="storiaPista">
+      <div class="storia__apertura" data-reveal-group data-reveal-start="top 80%">
+        <p class="kicker" data-reveal="label">La nostra storia</p>
+        <h2 class="storia__titolo" id="storiaTitolo" data-reveal="heading">Un anno alla volta.</h2>
+        <p class="storia__invito" aria-hidden="true" data-reveal="label">Scorri <i></i></p>
+      </div>
+    </div>
+    <div class="storia__comandi" id="storiaComandi">
+      <ol class="storia__anni" id="storiaAnni" aria-label="Vai all'anno"></ol>
+      <div class="storia__barra" aria-hidden="true"><i id="storiaBarra"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 · MANIFESTO: due fasce parallele, versi opposti legati allo scroll ================= -->
+<section class="cs-man" id="csMan" data-tema="chiaro" aria-labelledby="csManTitolo">
+  <h2 class="cs-man__titolo" id="csManTitolo" aria-label="Fatta con le mani. Condivisa col cuore.">
+    <span class="cs-man__bande">
+      <span class="cs-banda cs-banda--pieno" data-banda="-1"><span class="cs-banda__fila" aria-hidden="true"><span>Fatta con le mani.</span><span>Fatta con le mani.</span><span>Fatta con le mani.</span><span>Fatta con le mani.</span><span>Fatta con le mani.</span></span></span>
+      <span class="cs-banda cs-banda--linea" data-banda="1"><span class="cs-banda__fila" aria-hidden="true"><span>Condivisa col cuore.</span><span>Condivisa col cuore.</span><span>Condivisa col cuore.</span><span>Condivisa col cuore.</span><span>Condivisa col cuore.</span></span></span>
+    </span>
+  </h2>
+  <div class="cs-man__scena">
+    <figure class="cs-man__f cs-man__f--1" data-reveal="image" data-from="sinistra"><span class="cs-px" data-parallax-img="1"><img src="assets/media/shooting/squadra.webp" alt="La squadra di Eduardo in sala, nelle divise marroni" width="1500" height="1000" loading="lazy" decoding="async" data-placeholder="foto provvisoria"></span></figure>
+    <div class="cs-man__testo" data-reveal-group>
+      <p class="kicker" data-reveal="label">Le persone</p>
+      <p class="cs-man__lead" data-reveal="text">Dietro ogni pizza ci sono persone, gesti ed esperienza.</p>
+    </div>
+    <figure class="cs-man__f cs-man__f--2" data-reveal="image" data-from="basso"><span class="cs-px" data-parallax-img="-1"><img src="assets/media/shooting/brindisi.webp" alt="Un cliente beve una birra al tavolo" width="1000" height="1250" loading="lazy" decoding="async" data-placeholder="foto provvisoria"></span></figure>
+  </div>
+</section>
+
+
+<div class="onda onda--rosso-su-impasto" data-colata="su" data-tema="chiaro" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#b4160c" d="M0,60 C120,10 240,10 360,45 C480,80 600,80 720,45 C840,10 960,10 1080,45 C1200,80 1320,80 1440,40 L1440,90 L0,90 Z"/></svg></div>
+
+<!-- ================= 4 · IL NOSTRO METODO: tre blocchi ================= -->
+<section class="cs-metodo" id="csMetodo" data-tema="rosso" aria-labelledby="csMetodoTitolo">
+  <div class="cs-metodo__testa" data-reveal-group>
+    <p class="kicker" data-reveal="label">Il nostro metodo</p>
+    <h2 class="cs-metodo__titolo" id="csMetodoTitolo" data-reveal="heading">Le cose semplici, fatte bene.</h2>
+  </div>
+  <ol class="cs-metodo__blocchi">
+    <li class="cs-blocco" data-cartellino style="--r:-2.2deg">
+      <div class="cs-blocco__in">
+        <figure class="cs-blocco__foto"><span class="cs-px" data-parallax-img="1"><img src="assets/media/chi-siamo/metodo-impasto.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async" data-placeholder="foto provvisoria"></span></figure>
+        <p class="cs-blocco__label">01 — Impasto</p>
+        <h3 class="cs-blocco__titolo">Il valore del tempo.</h3>
+        <p class="cs-blocco__testo">Farina, acqua, sale e lievito. Il resto lo mette il tempo.</p>
+      </div>
+    </li>
+    <li class="cs-blocco" data-cartellino style="--r:1.6deg">
+      <div class="cs-blocco__in">
+        <figure class="cs-blocco__foto"><span class="cs-px" data-parallax-img="-1"><img src="assets/media/chi-siamo/metodo-ingredienti.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async" data-placeholder="foto provvisoria"></span></figure>
+        <p class="cs-blocco__label">02 — Ingredienti</p>
+        <h3 class="cs-blocco__titolo">Il gusto della semplicità.</h3>
+        <p class="cs-blocco__testo">Pochi ingredienti, scelti con cura e lasciati parlare.</p>
+      </div>
+    </li>
+    <li class="cs-blocco" data-cartellino style="--r:-1.2deg">
+      <div class="cs-blocco__in">
+        <figure class="cs-blocco__foto"><span class="cs-px" data-parallax-img="1"><img src="assets/media/shooting/pizzaiolo-pala.webp" alt="Il pizzaiolo controlla la cottura nel forno elettrico" width="1000" height="1250" loading="lazy" decoding="async" data-placeholder="foto provvisoria"></span></figure>
+        <p class="cs-blocco__label">03 — Cottura</p>
+        <h3 class="cs-blocco__titolo">Il gesto finale.</h3>
+        <p class="cs-blocco__testo">Il forno fa il resto, nel momento giusto.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= 5 · CTA fotografica: tavola condivisa, overlay localizzato, onde farina in alto e in basso ================= -->
+<section class="cs-cta" id="csCta" data-tema="scuro" aria-labelledby="csCtaTitolo">
+  <div class="cs-cta__foto" aria-hidden="true"><span class="cs-px" data-cta-parallax><img src="assets/media/shooting/sala-verde.webp" alt="La sala con le poltroncine verdi e le tovagliette in cuoio" width="1600" height="1040" loading="lazy" decoding="async" data-placeholder="foto provvisoria"></span></div>
+  <div class="onda cs-cta__onda cs-cta__onda--alto" data-colata="giu" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,0 L1440,0 L1440,40 C1320,80 1200,80 1080,45 C960,10 840,10 720,45 C600,80 480,80 360,45 C240,10 120,10 0,60 Z"/></svg></div>
+  <div class="cs-cta__dentro" data-reveal-group>
+    <p class="kicker" data-reveal="label">Ti aspettiamo</p>
+    <h2 class="cs-cta__titolo" id="csCtaTitolo" data-reveal="heading">Ci vediamo<br>a tavola.</h2>
+    <div class="cs-cta__azioni">
+      <a class="btn btn--chiaro" data-reveal="cta" href="menu.html">Scopri il menu</a>
+      <a class="btn btn--chiaro-vuoto" data-reveal="cta" data-tel href="tel:+390997399139">Prenota un tavolo</a>
+    </div>
+  </div>
+  <div class="onda cs-cta__onda cs-cta__onda--basso" data-colata="su" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,60 C120,10 240,10 360,45 C480,80 600,80 720,45 C840,10 960,10 1080,45 C1200,80 1320,80 1440,40 L1440,90 L0,90 Z"/></svg></div>
+</section>
+
+</main>
+
+<footer class="piede" id="contatti" data-tema="chiaro">
+  <div class="piede__dentro" data-reveal-group data-reveal-start="top 90%">
+    <p class="piede__sigla" data-reveal="text">Pizzeria Eduardo. Dal 1969, a Taranto.</p>
+    <div class="piede__info">
+      <div data-reveal="text"><h3>Dove</h3><a id="infoDove" target="_blank" rel="noopener" href="#">Via Japigia, 40<br>74121 Taranto</a></div>
+      <div data-reveal="text"><h3>Telefono</h3><a data-tel href="tel:+390997399139" data-tel-testo>099 739 9139</a><small>Prenotazioni e asporto</small></div>
+      <div data-reveal="text"><h3>Orari</h3><p id="infoOrari">Orari in aggiornamento</p><small>Contattaci per gli orari di apertura.</small></div>
+    </div>
+  </div>
+  <div class="piede__marchio" id="piedeMarchio" role="img" aria-label="Pizzeria Eduardo, dal 1969">
+    <img class="piede__l piede__l--base" src="assets/img/logo-marchio.webp" alt="" width="1536" height="544" draggable="false" decoding="async" loading="lazy">
+    <span class="piede__spot piede__spot--pieno"><img src="assets/img/logo-marchio-hover.webp" alt="" width="1536" height="544" draggable="false" decoding="async" loading="lazy"></span>
+  </div>
+  <div class="piede__riga"><span>© 2026 Pizzeria Eduardo · Via Japigia 40, Taranto</span><a href="#top">Torna su</a></div>
+</footer>
+
+<script defer src="assets/vendor/gsap.min.js"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+<script defer src="assets/vendor/lenis.min.js"></script>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/sequenza.js"></script>
+<script defer src="assets/js/smooth.js"></script>
+<script defer src="assets/js/animazioni.js"></script>
+<script defer src="assets/js/colata.js"></script>
+<script defer src="assets/js/storia.js"></script>
+<script defer src="assets/js/chisiamo.js"></script>
+<script defer src="assets/js/piede.js"></script>
+<script defer src="assets/js/orfane.js"></script>
+<script defer src="assets/js/main.js"></script>
+</body>
+</html>

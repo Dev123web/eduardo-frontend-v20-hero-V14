@@ -1,0 +1,49 @@
+/* FOOTER: torna al colore dominante (farina). In alto le informazioni, in basso il marchio Eduardo monumentale (100% del contenitore).
+   Il marchio e' tre copie dello stesso logo originale: base rosso tenue, rosso pieno e un velo di luce, queste due mascherate da un cerchio
+   che segue il cursore SOLO sopra il marchio (piede.js). Su touch e' statico. Niente effetti automatici o legati allo scroll. */
+.onda--chiusura{background:var(--farina);margin-top:-1px}
+.onda--chiusura path{fill:var(--rosso)}
+.piede{position:relative;background:var(--farina);color:var(--forno);padding:var(--s-8) var(--pad-x) 0;overflow:hidden}
+.piede__dentro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:2.4rem 6vw;align-items:start}
+.piede__sigla{font:var(--peso-display) var(--fs-h3)/var(--lh-h3) var(--display);letter-spacing:var(--ls-h3);text-wrap:balance}
+.piede__info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(20px,3vw,48px)}
+.piede__info>div{padding-top:1.1rem;border-top:1px solid rgba(41,33,28,.28)}
+.piede__info h3{font:700 var(--fs-label)/1.2 var(--sans);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--rosso);margin-bottom:var(--s-3)}
+.piede__info p,.piede__info a{display:block;font:700 clamp(1.25rem,1.1rem + .5vw,1.5rem)/1.3 var(--sans);letter-spacing:-.01em;text-decoration:none}
+.piede__info a:hover{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.piede__info small{display:block;margin-top:var(--s-2);font:400 1rem/1.4 var(--sans);opacity:.7}
+
+/* marchio: 100% del contenitore, proporzioni originali */
+.piede__marchio{position:relative;width:100%;max-width:none;margin:clamp(36px,6vh,70px) auto clamp(18px,3vh,32px);aspect-ratio:1536/544;user-select:none;-webkit-user-select:none;
+  --x:50%;--y:50%;--r:0px;cursor:default}
+.piede__marchio img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.piede__l--base{position:absolute;inset:0;opacity:.18}
+.piede__spot{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,0) 100%);
+          mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,0) 100%)}
+/* velo di luce: lo stesso logo piu' chiaro, raggio piu' stretto, dentro le sole forme delle lettere */
+.piede__spot--luce{opacity:.28;-webkit-mask-image:radial-gradient(circle calc(var(--r) * .42) at var(--x) var(--y),#000 0%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(circle calc(var(--r) * .42) at var(--x) var(--y),#000 0%,rgba(0,0,0,0) 100%)}
+.piede__spot--luce img{filter:brightness(1.55) saturate(.85)}
+/* touch / senza hover: versione statica, un po' piu' presente */
+@media (hover:none),(pointer:coarse){.piede__l--base{opacity:.2}.piede__spot{display:none}}
+@media (prefers-reduced-motion:reduce){.piede__spot{transition:none}}
+
+.piede__riga{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;padding:1.2rem 0 1.5rem;border-top:1px solid rgba(41,33,28,.2);font-size:var(--fs-nav)}
+.piede__riga span{opacity:.7}
+.piede__riga a{text-decoration:none;font-weight:700;letter-spacing:.06em}
+.piede__riga a:hover{text-decoration:underline;text-underline-offset:.2em}
+
+@media (max-width:900px){
+  .piede{padding-top:48px}
+  .piede__dentro{grid-template-columns:1fr;gap:1.8rem}
+  .piede__info{grid-template-columns:1fr;gap:1.4rem}
+  .piede__marchio{width:100%;margin-top:2.4rem}
+  .piede__riga{padding-bottom:96px}   /* spazio per la barra fissa */
+}
+
+/* V7: logo pieno nel contenitore, spotlight a colori originali. */
+.piede__marchio{margin-top:clamp(28px,4vw,60px);margin-bottom:clamp(16px,2vw,28px)}
+.piede__l--base{opacity:.13}
+.piede__spot--pieno{mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0%,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0%,#000 30%,transparent 100%)}
+.piede__info p,.piede__info a{font-weight:500;font-size:clamp(1.05rem,1rem + .35vw,1.3rem);line-height:1.45}
+.piede__info small{font-size:.95rem;line-height:1.5;opacity:1;color:#66564b}

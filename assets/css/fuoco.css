@@ -1,0 +1,37 @@
+/* «FARINA, ACQUA E TEMPO» / «IL RESTO LO FA IL FUOCO»: due scene cinematografiche, un solo titolo per scena, nessuna didascalia.
+   Desktop: scena fissata (pin) con crossfade tra le due; il video della cottura e' guidato dallo scroll. Mobile: due blocchi in sequenza naturale. */
+.fuoco{position:relative;background:var(--forno);color:var(--farina);overflow:hidden}
+.fuoco__scena{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--forno)}
+
+.fuoco__sc{position:absolute;inset:0}
+.fuoco__fig{position:absolute;inset:0;margin:0;background:var(--forno);will-change:clip-path,opacity}
+.fuoco__ph{position:absolute;inset:0;overflow:hidden}
+.fuoco__ph img,.fuoco__ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.fuoco__ph video{opacity:0;transition:opacity .6s var(--ease)}
+.fuoco__ph.con-video video{opacity:1}
+.fuoco__ph.con-video img{opacity:0}
+/* velo caldo per la leggibilita' del titolo: piu' scuro in basso a sinistra, dove vive il testo (mai ombre sul testo) */
+.fuoco__ph::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(41,33,28,.82) 0%,rgba(41,33,28,.4) 38%,rgba(41,33,28,0) 66%),linear-gradient(90deg,rgba(41,33,28,.5) 0%,rgba(41,33,28,0) 62%)}
+
+/* titolo di scena: H2 del sistema (Zodiak), sentence case, in basso a sinistra su griglia comune */
+.fuoco__titolo{position:absolute;z-index:3;left:var(--pad-x);bottom:clamp(40px,11vh,120px);margin:0;max-width:min(14em,calc(100% - var(--pad-x) * 2));color:var(--farina);pointer-events:none}
+
+/* desktop: una sola scena visibile alla volta (la seconda e' sopra, parte invisibile) */
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  .fuoco{padding-bottom:80px}   /* striscia scura sotto la scena: il bordo ondulato della storia sale su questa solo a pin finito */
+  .fuoco__sc--2{opacity:0}
+  /* il fondo della scena sfuma nel forno: nessuna linea dura tra la foto e la striscia scura */
+  .fuoco__scena::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(22vh,200px);z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(41,33,28,0),var(--forno))}
+}
+
+/* mobile e reduced-motion: due blocchi in sequenza, foto + titolo, nessun pin */
+@media (max-width:900px),(prefers-reduced-motion:reduce){
+  .fuoco__scena{height:auto;min-height:0;overflow:visible;padding:var(--sec-y) var(--pad-x) 0;display:flex;flex-direction:column;gap:var(--s-8)}
+  .fuoco__sc{position:relative;inset:auto;display:flex;flex-direction:column;gap:var(--s-5)}
+  .fuoco__fig{position:relative;inset:auto;aspect-ratio:4/5;border-radius:var(--r-foto);overflow:hidden;margin:0}
+  .fuoco__ph::after{background:linear-gradient(0deg,rgba(41,33,28,.35) 0%,rgba(41,33,28,0) 45%)}
+  .fuoco__titolo{position:relative;left:auto;bottom:auto;max-width:none;pointer-events:auto;font-size:var(--fs-h2)}
+  .fuoco{padding-bottom:var(--sec-y)}
+}
+@media (prefers-reduced-motion:reduce){.fuoco__ph video{transition:none}}

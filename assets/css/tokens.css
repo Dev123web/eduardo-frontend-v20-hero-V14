@@ -1,0 +1,178 @@
+/* Token, base, tipografia, bottoni, header, dock mobile */
+/* Font in locale (WOFF2). Satoshi: Fontshare (ITF FFL). Zodiak: Fontshare (ITF FFL), variabile (wght 100-900): i titoli usano 500 (--peso-display).
+   Dettagli e licenze in assets/fonts/LEGGIMI.txt. Nessun altro font: niente serif, niente fallback "silenziosi" (verificare con document.fonts.check). */
+@font-face{font-family:'Satoshi';src:url('../fonts/satoshi-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('../fonts/satoshi-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('../fonts/satoshi-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Zodiak';src:url('../fonts/zodiak-variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  /* PALETTE (materie prime). 65% farina · 25% pomodoro · 10% forno. Mai valori scritti a mano nei file: solo questi token. */
+  --farina:#f3e9d7;          /* sfondo dominante */
+  --farina-scura:#e8dcc2;    /* variante appena piu' scura per fasce alternate (derivata, non nuova tonalita') */
+  --rosso:#b4160c;           /* pomodoro: brand, CTA, momenti immersivi. Armonizzato col rosso reale del logo (#ae0802) */
+  --rosso-scuro:#94100a;     /* solo hover/pressione del rosso, mai come fondo di sezione */
+  --impasto:#d4b58e;         /* accento caldo: linee, dettagli, mai sfondo esteso */
+  --forno:#29211c;           /* testi e sezione cinematografica della cottura */
+  --basilico:#4d6337;        /* accento, prevalentemente fotografico */
+  /* TIPOGRAFIA. Due soli font: Zodiak (display: H1-H3, nomi delle pizze, anni, claim) e Satoshi (testi, ingredienti, navigazione, pulsanti, contatti). */
+  --display:'Zodiak',Georgia,'Times New Roman',serif;
+  --peso-display:500;
+  --titolo:var(--display);
+  --sans:'Satoshi',system-ui,sans-serif;
+  /* scala fluida (mobile 390 -> desktop 1440+): ogni valore resta dentro le fasce del brief */
+  --fs-h1:clamp(2.875rem,1.9rem + 5.2vw,6.5rem);          /* 46-64 mobile · 96-104 desktop (tetto 104px) */
+  --fs-h2:clamp(2.25rem,1.35rem + 3.8vw,5.25rem);           /* 36-48 mobile · max 84 desktop: H2 sempre subordinato a H1 */
+  --fs-h3:clamp(1.5rem,1.1rem + 1.1vw,2.125rem);         /* 24-30 mobile · 28-34 desktop */
+  --fs-h4:clamp(1.25rem,1.05rem + .7vw,1.625rem);        /* 20-24 mobile · 24-26 desktop */
+  --fs-lead:clamp(1.125rem,.97rem + .5vw,1.375rem);       /* paragrafi narrativi 18-19 mobile · 20-22 desktop */
+  --fs-p:clamp(1.125rem,1.08rem + .2vw,1.25rem);            /* paragrafi standard 16-18 */
+  --fs-menu:var(--fs-p);         /* ingredienti, descrizioni: 16-18 */
+  --fs-cta:clamp(1rem,.98rem + .1vw,1.125rem);           /* 16-18 */
+  --fs-nav:clamp(.9375rem,.92rem + .08vw,1rem);          /* 15-16 */
+  --fs-label:clamp(.75rem,.72rem + .1vw,.875rem);        /* 12-14 */
+  --lh-h1:1;--lh-h2:1.04;--lh-h3:1.14;--lh-h4:1.2;--lh-lead:1.38;--lh-p:1.55;--lh-btn:1.2;
+  --ls-h1:-.03em;--ls-h2:-.025em;--ls-h3:-.01em;--ls-p:-.005em;--ls-label:.09em;
+  /* SPAZIATURE: scala 4-8-12-16-24-32-48-64-96-128 + valori fluidi per sezioni e margini */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;
+  --gap-label:clamp(16px,1rem + .4vw,24px);              /* label -> titolo */
+  --gap-titolo:clamp(24px,1.4rem + .5vw,32px);           /* titolo -> paragrafo, paragrafo -> CTA */
+  --gap-blocchi:clamp(48px,2.5rem + 2.2vw,80px);         /* tra blocchi editoriali */
+  --sec-y:clamp(3.5rem,2.2rem + 5vw,7.5rem);             /* padding verticale sezioni: 56-80 mobile · 96-120 desktop */
+  --pad-x:max(clamp(20px,5vw,80px),calc((100vw - 1760px) / 2));   /* margini laterali: 20-24 mobile · 48-80 desktop · oltre 1920px il contenuto resta largo al massimo 1760px */
+  /* GEOMETRIA: sezioni e media full-bleed 0 · foto editoriali 0-12 · bottoni tondi (--r-btn) · header a spigoli vivi */
+  --r-media:10px;
+  --r-foto:var(--r-media);
+  --r-pic:var(--r-media);
+  --r-pill:999px;
+  --r-btn:999px;               /* bottoni tondi (pillola). L'header resta a spigoli vivi */
+  --hdr:96px;--hdr-compatta:78px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--farina);color:var(--forno);font-family:var(--sans);font-size:var(--fs-p);line-height:var(--lh-p);letter-spacing:var(--ls-p);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+/* grana da impasto su tutta la pagina */
+body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.16;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .26  0 0 0 0 .22  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+img{display:block;max-width:100%}
+em{font-style:normal}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--display);font-weight:var(--peso-display);text-wrap:balance}
+h1{font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)}
+h2{font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2)}
+h3{font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3)}
+h4{font-size:var(--fs-h4);line-height:var(--lh-h4);letter-spacing:var(--ls-h3)}
+/* parola di accento nei titoli: solo colore, stesso font (il logo porta gia' la componente calligrafica) */
+h1 em,h2 em{color:var(--rosso)}
+p{text-wrap:pretty}
+.lead{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px;border-radius:var(--r-media)}
+.kicker{font-family:var(--sans);font-size:var(--fs-label);font-weight:700;line-height:1.2;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--rosso)}
+.solo-lettori{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* bottoni: al passaggio il riempimento sale dal basso, senza rotazioni */
+.btn{--riempi:var(--rosso-scuro);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:.95em 1.6em;border-radius:var(--r-btn);font:700 var(--fs-cta)/var(--lh-btn) var(--sans);letter-spacing:0;text-decoration:none;border:2px solid var(--rosso);background:var(--rosso);color:var(--farina);transition:transform .5s var(--ease),color .35s}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--riempi);transform:translateY(102%);border-radius:inherit;transition:transform .55s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover::before,.btn:focus-visible::before{transform:none}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn--vuoto{--riempi:var(--rosso);background:transparent;color:var(--rosso)}
+.btn--vuoto:hover{color:var(--farina)}
+.btn--chiaro{--riempi:var(--farina);background:var(--farina);color:var(--rosso);border-color:var(--farina)}
+.btn--chiaro:hover{color:var(--rosso-scuro)}
+.btn--chiaro-vuoto{--riempi:var(--farina);background:transparent;color:var(--farina);border-color:var(--farina)}
+.btn--chiaro-vuoto:hover{color:var(--rosso)}
+.cta-riga{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* header: barra a tutta larghezza, spigoli vivi, SEMPRE trasparente (niente fondo pieno).
+   In cima alla pagina non ha nulla; scorrendo prende un velo di vetro: sfocatura, un'appena percettibile tinta del fondo, un filo di luce in alto
+   e una lucentezza diagonale (effetto specchio leggero) che scorre con lo scroll (--sheen, main.js). Colori e logo seguono il fondo (data-tema, smooth.js):
+   chiaro = testo scuro e logo originale; rosso e scuro = testo farina e logo BIANCO (stesso trucco del loader, il logo non si ridisegna). */
+.testata{position:fixed;z-index:80;top:0;left:0;right:0;height:var(--hdr);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--pad-x);color:var(--forno);background:transparent;border-bottom:1px solid transparent;transition:height .45s var(--ease),background-color .45s var(--ease),color .45s,border-color .45s,box-shadow .45s}
+.testata::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s var(--ease);
+  background:linear-gradient(104deg,rgba(255,255,255,0) calc(var(--sheen,20%) - 16%),rgba(255,255,255,.12) var(--sheen,20%),rgba(255,255,255,0) calc(var(--sheen,20%) + 16%))}
+.testata.is-scrolled{height:var(--hdr-compatta);background:rgba(243,233,215,.4);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom-color:rgba(41,33,28,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.testata.is-scrolled::before{opacity:1}
+.testata[data-tema="rosso"]{color:var(--farina)}
+.testata[data-tema="rosso"].is-scrolled{background:rgba(58,8,4,.12);border-bottom-color:rgba(243,233,215,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}   /* sul rosso il vetro e' appena piu' scuro, mai piu' acceso */
+.testata[data-tema="scuro"]{color:var(--farina)}
+.testata[data-tema="scuro"].is-scrolled{background:rgba(41,33,28,.3);border-bottom-color:rgba(243,233,215,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.testata[data-tema="rosso"] .testata__logo img,.testata[data-tema="scuro"] .testata__logo img{filter:brightness(0) invert(1)}
+.testata[data-tema="rosso"] .btn,.testata[data-tema="scuro"] .btn{--riempi:var(--farina);background:var(--farina);color:var(--rosso);border-color:var(--farina)}
+.testata__logo{display:block;line-height:0;flex:none}
+.testata__logo img{display:block;height:60px;width:auto;transition:height .45s var(--ease),filter .45s}
+.testata.is-scrolled .testata__logo img{height:50px}
+.testata__destra{display:flex;align-items:center;gap:18px}
+.testata .btn{padding:.8em 1.4em}
+/* pagine del sito: al centro della barra su desktop; su mobile un pannello che si apre dal pulsante */
+.testata__nav{display:flex;align-items:center;gap:clamp(22px,3vw,44px);margin:0 auto}
+.testata__nav a{position:relative;font:500 var(--fs-nav)/1.2 var(--sans);letter-spacing:.01em;text-decoration:none;padding:.5rem 0}
+.testata__nav a::after{content:"";position:absolute;left:0;right:0;bottom:.12rem;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.testata__nav a:hover::after,.testata__nav a:focus-visible::after{transform:none}
+.testata__apri{display:none}
+
+/* dock mobile: prenota e asporto sempre a portata di pollice */
+.dock{display:none}
+
+/* onde di separazione tra sezioni. Una sola superficie visiva con la sezione sotto: stesso colore da token (mai hex),
+   sovrapposizione di 1px su entrambi i lati e geometricPrecision, cosi' nessuna linea compare a nessuno zoom o resize. */
+.onda{display:block;position:relative;z-index:1;width:100%;height:clamp(40px,6vw,90px);line-height:0;margin-top:-1px;margin-bottom:-1px}
+.onda svg{width:100%;height:calc(100% + 2px);margin-top:-1px;display:block;shape-rendering:geometricPrecision}
+.onda path{fill:var(--rosso)}
+.onda--rosso-su-impasto{background:var(--farina)}
+.onda--impasto-su-rosso{background:var(--farina)}
+
+@media (max-width:900px){
+  :root{--hdr:76px;--hdr-compatta:66px}
+  .testata{padding:0 20px}
+  .testata__logo img{height:48px}
+  .testata.is-scrolled .testata__logo img{height:42px}
+  .testata__destra{gap:10px}
+  .testata__apri{display:grid;place-content:center;gap:6px;width:44px;height:44px;margin-right:-12px;color:inherit}
+  .testata__apri i{display:block;width:22px;height:1.5px;background:currentColor;transition:transform .4s var(--ease)}
+  .testata__apri[aria-expanded="true"] i:first-child{transform:translateY(3.75px) rotate(45deg)}
+  .testata__apri[aria-expanded="true"] i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+  .testata__nav{position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 18px;background:var(--farina);color:var(--forno);border-bottom:1px solid rgba(41,33,28,.14);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s var(--ease),transform .4s var(--ease),visibility 0s .4s}
+  .testata__nav.is-aperto{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease),transform .4s var(--ease)}
+  .testata__nav a{font:var(--peso-display) 1.625rem/1.1 var(--display);letter-spacing:var(--ls-h3);padding:1rem 0;border-bottom:1px solid rgba(41,33,28,.12)}
+  .testata__nav a:last-child{border-bottom:0}
+  .testata__nav a::after{display:none}
+  .dock{position:fixed;z-index:85;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(243,233,215,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(41,33,28,.14);transform:translateY(110%);transition:transform .5s var(--ease)}
+  .dock.is-visibile{transform:none}
+  .dock .btn{flex:1;padding:.9em .6em;font-size:var(--fs-cta)}
+  body{padding-bottom:0}
+}
+@media (max-width:560px){.btn{padding:.9em 1.2em}}
+
+/* maschere per le parole che salgono (data-reveal="heading", vedi animazioni.js) */
+/* contenuti in attesa dell'animazione di ingresso (animazioni.js): nascosti SOLO se lo script nell'<head> ha messo html.rv; si mostrano da soli dopo 18 s */
+html.rv [data-reveal]:not(.rv-ok){visibility:hidden}
+/* maschera di una parola di titolo: il padding lascia respirare accenti e discendenti, il margine negativo non sposta il layout */
+.r-p{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .06em .22em;margin:-.14em -.06em -.22em}
+.r-p>span{display:inline-block;will-change:transform}
+
+/* Lettura editoriale, condivisa dalle nuove pagine. */
+:root{--fs-editorial-body:clamp(1.125rem,1.08rem + .2vw,1.25rem)}
+
+/* V5: contrasto editoriale, non nero pieno. Superfici scure conservano il colore chiaro. */
+:root{--inchiostro:#342923;--testo:#66564b;--testo-tenue:#756458;--fs-editorial-body:var(--fs-p)}
+body{color:var(--inchiostro)}
+:is(.storia,.esp,.ct-hero,.ct-info,.ct-map,.cs-intro,.racconto,.pagina-menu .mn-hero) p:not(.kicker):not([class*="nota"]),.piede__info small,.mn-piatto__ingr,.journal p:not(.kicker):not(.journal-end p):not(.journal-cit p){color:var(--testo)}
+[data-tema="chiaro"] h1,[data-tema="chiaro"] h2,[data-tema="chiaro"] h3{font-weight:var(--peso-display)}
+p,figcaption,.mn-piatto__ingr{overflow-wrap:break-word;text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance;overflow-wrap:break-word}
+
+:is(.storia,.esp,.ct-hero,.ct-info,.ct-map,.cs-intro,.racconto,.journal,.mn-cat,.piede) :is(h1,h2,h3,h4):not(.journal-end *){color:var(--inchiostro)}
+.mn-cat .mn-cat__titolo{color:var(--rosso)}
+
+.journal-end :is(h1,h2,h3,h4,p){color:var(--farina)}
+
+/* V7 — CTA: fixed overscan, vertical translation only; no scroll zoom. */
+[data-cta-parallax]{position:absolute;inset:auto;left:0;right:0;top:-8%;width:100%;height:116%;object-fit:cover;pointer-events:none}
+@media(prefers-reduced-motion:reduce){[data-cta-parallax]{transform:none!important}}

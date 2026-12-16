@@ -1,0 +1,23 @@
+/* HOME · «DAL 1969, A FORNO ACCESO»: breve sezione editoriale che porta alla pagina Chi siamo (la timeline completa vive li').
+   Nessun pin: titolo che si rivela per riga, grande «1969» come richiamo grafico, foto con parallasse leggero. */
+.racconto{position:relative;z-index:3;background:var(--farina);padding:var(--sec-y) var(--pad-x)}
+.racconto__griglia{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2vw;align-items:center}
+.racconto__foto{position:relative;grid-column:1/7;margin:0;aspect-ratio:4/5;max-height:78vh;width:100%;overflow:hidden;border-radius:var(--r-foto);background:var(--farina-scura)}
+.racconto__px{position:absolute;left:0;right:0;top:-9%;height:118%;display:block;will-change:transform}
+.racconto__px img{display:block;width:100%;height:100%;object-fit:cover}
+.racconto__foto figcaption{position:absolute;left:14px;bottom:12px;z-index:2;font:500 var(--fs-label)/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--farina);opacity:.85}
+.racconto__testo{grid-column:8/13}
+.racconto__anno{font:var(--peso-display) clamp(6rem,4rem + 11vw,14rem)/.8 var(--display);letter-spacing:var(--ls-h1);color:var(--rosso);font-variant-numeric:lining-nums;margin:0 0 var(--gap-label) -.04em}
+.racconto__titolo{font-size:clamp(2.25rem,1.1rem + 3.8vw,4.75rem);line-height:1.02;max-width:9em}
+.racconto__par{margin-top:var(--gap-titolo);max-width:22em;font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:-.01em}
+.racconto .btn{margin-top:var(--gap-titolo)}
+/* il bordo ondulato sale sulla striscia scura sotto la scena del fuoco (come faceva la storia). Colore %23f3e9d7 = --farina */
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  .racconto::before{content:"";position:absolute;left:0;right:0;top:-79px;height:80px;pointer-events:none;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'><path fill='%23f3e9d7' d='M0,80 L0,46 C180,6 340,70 560,34 C780,0 980,64 1200,26 C1300,10 1380,16 1440,24 L1440,80Z'/></svg>") center bottom/100% 100% no-repeat}
+}
+@media (max-width:900px){
+  .racconto__griglia{grid-template-columns:1fr;row-gap:var(--s-7)}
+  .racconto__foto,.racconto__testo{grid-column:1}
+  .racconto__foto{aspect-ratio:4/5;max-height:none}
+}

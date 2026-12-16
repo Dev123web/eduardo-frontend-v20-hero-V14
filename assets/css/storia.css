@@ -1,0 +1,119 @@
+/* STORIA: racconto per anni. Base = verticale (mobile, reduced-motion, senza JS).
+   Con JS su desktop la sezione prende .storia--orizz: scena fissata, la pista scorre in orizzontale col pin. */
+.storia{position:relative;padding:var(--sec-y) 0 0;overflow:hidden;
+  /* fondo: farina con due luci appena percettibili (una chiara a destra, una calda in basso a sinistra); in alto resta farina piena, per l'onda */
+  background:radial-gradient(60% 55% at 78% 58%,color-mix(in srgb,var(--farina) 55%,#fff) 0%,transparent 70%),radial-gradient(70% 60% at 6% 96%,color-mix(in srgb,var(--impasto) 24%,transparent) 0%,transparent 70%),var(--farina)}
+.storia__apertura{padding:0 var(--pad-x) var(--gap-blocchi)}
+.storia__titolo{margin:var(--gap-label) 0 var(--gap-titolo)}
+.storia__intro{max-width:24em;font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:-.01em}
+.storia__invito{display:none}
+.storia__comandi{display:none}
+
+/* una tappa (verticale): anno, foto, titolo, testo, in colonna naturale */
+.tappa{position:relative;padding:0 var(--pad-x) var(--gap-blocchi)}
+.tappa__foto{position:relative;width:100%;aspect-ratio:5/6;overflow:hidden;border-radius:var(--r-foto);margin:0;background:var(--farina-scura);order:2}
+.tappa:nth-child(even) .tappa__foto{width:92%;margin-left:auto}
+.tappa__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.tappa__colonna{display:flex;flex-direction:column;gap:.9rem}
+.tappa__anno{display:flex;font-family:var(--display);font-weight:var(--peso-display);font-size:clamp(3.75rem,18vw,6rem);line-height:.9;letter-spacing:var(--ls-h1);color:var(--rosso);margin:0 0 var(--s-4);font-variant-numeric:lining-nums}
+.tappa__anno span{display:block;overflow:hidden;padding:.04em .02em .14em;margin:-.04em 0 -.14em}
+.tappa__anno span>i{display:block;font-style:normal;will-change:transform}
+.tappa__testo{max-width:24em}
+/* titoli delle milestone: tutti uguali (Zodiak, token H3) */
+.tappa__testo p{margin-top:var(--s-3);font-size:var(--fs-p);line-height:var(--lh-p);letter-spacing:var(--ls-p);opacity:.9}
+.storia__nota{padding:2rem var(--pad-x) 3rem;font-size:var(--fs-label);opacity:.6}
+/* mobile: anno prima, poi foto, poi testo */
+@media (max-width:900px),(prefers-reduced-motion:reduce){
+  .storia__apertura{padding-bottom:var(--s-7)}
+  .tappa{display:flex;flex-direction:column}
+  .tappa__colonna{display:contents}
+  .tappa__anno{order:1}
+  .tappa__foto{order:2;margin-bottom:1.3rem}
+  .tappa__testo{order:3}
+}
+
+/* ---------- desktop con JS: orizzontale ---------- */
+/* ATTENZIONE: il colore dell'onda qui sotto (data URI) e' %23f3e9d7 = --farina: se cambia il token, cambiare anche qui. */
+/* il bordo ondulato sale sulla striscia scura sotto la scena del fuoco, solo a pin concluso (vedi fuoco.css) */
+.storia--orizz{padding:0;overflow:visible;z-index:3}
+.storia--orizz::before{content:"";position:absolute;left:0;right:0;top:-79px;height:80px;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'><path fill='%23f3e9d7' d='M0,80 L0,46 C180,6 340,70 560,34 C780,0 980,64 1200,26 C1300,10 1380,16 1440,24 L1440,80Z'/></svg>") center bottom/100% 100% no-repeat}
+.storia--orizz .storia__scena{position:relative;height:100vh;min-height:640px;overflow:hidden}
+.storia--orizz .storia__pista{display:flex;align-items:stretch;height:100%;width:max-content;padding-left:var(--pad-x);will-change:transform}
+.storia--orizz .storia__apertura{flex:none;width:min(54vw,880px);padding:0 5vw 0 0;display:flex;flex-direction:column;justify-content:center;container-type:inline-size}
+/* il titolo non puo' toccare la prima foto: la parola piu' lunga («Cinquantasette») deve stare nella colonna */
+.storia--orizz .storia__titolo{font-size:min(var(--fs-h2),9.4cqi)}
+.storia--orizz .storia__titolo{margin:var(--gap-label) 0 var(--gap-titolo)}
+.storia--orizz .storia__invito{display:flex;align-items:center;gap:.8rem;margin-top:2.4rem;font:700 var(--fs-label)/1 var(--sans);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--rosso)}
+.storia--orizz .storia__invito i{display:block;width:56px;height:1px;background:var(--rosso);transform-origin:left;animation:invito 2.2s var(--ease) infinite}
+@keyframes invito{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+
+.storia--orizz .tappa{--fh:min(60vh,640px);--colw:clamp(290px,26vw,440px);flex:none;width:calc(var(--fh) * .8 + 3vw + var(--colw) + 4vw);height:100%;padding:0;display:block}
+.storia--orizz .tappa__foto{position:absolute;left:0;top:calc(50% - var(--fh) / 2 - 1vh);width:calc(var(--fh) * .8);height:var(--fh);aspect-ratio:auto;margin:0;order:0}
+.storia--orizz .tappa:nth-child(even) .tappa__foto{width:calc(var(--fh) * .8);margin:0;top:calc(50% - var(--fh) / 2 - 5vh)}
+.storia--orizz .tappa:nth-child(odd) .tappa__foto{top:calc(50% - var(--fh) / 2 + 3vh)}
+.storia--orizz .tappa__colonna{position:absolute;left:calc(var(--fh) * .8 + 3vw);width:var(--colw);height:var(--fh);display:flex;flex-direction:column;justify-content:space-between;gap:0}
+.storia--orizz .tappa:nth-child(even) .tappa__colonna{top:calc(50% - var(--fh) / 2 - 5vh)}
+.storia--orizz .tappa:nth-child(odd) .tappa__colonna{top:calc(50% - var(--fh) / 2 + 3vh)}
+.storia--orizz .tappa__anno{position:static;font-size:clamp(4.5rem,8vw,9.5rem);margin:0}
+.storia--orizz .tappa__testo{margin:0;max-width:none}
+.storia--orizz .tappa__testo p{margin-top:var(--s-4)}
+.storia--orizz .storia__comandi{display:flex;align-items:center;gap:2.4vw;position:absolute;left:var(--pad-x);right:var(--pad-x);bottom:4.5vh;z-index:6}
+.storia__anni{list-style:none;display:flex;gap:clamp(.9rem,2vw,2rem)}
+.storia__anni button{font:700 var(--fs-nav)/1 var(--sans);letter-spacing:.02em;padding:.6rem 0;opacity:.45;transition:opacity .3s,color .3s}
+.storia__anni button:hover{opacity:.85}
+.storia__anni button[aria-current="true"]{opacity:1;color:var(--rosso)}
+.storia__barra{flex:1;height:2px;background:rgba(41,33,28,.14);position:relative;overflow:hidden}
+.storia__barra i{position:absolute;inset:0;background:var(--rosso);transform-origin:left;transform:scaleX(0)}
+.storia--orizz+.storia__nota{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .storia--orizz .storia__invito i{animation:none}
+}
+
+/* Home: due scene, superficie farina unica. Nessuna apertura vuota; layout verticale di base. */
+/* V6: la timeline breve usa le stesse proporzioni editoriali della timeline completa.
+   La griglia della scena esclude l'area riservata ai comandi; niente offset top ereditati. */
+.storia--breve{background:var(--farina);padding:var(--sec-y) 0;z-index:3}
+.storia--breve .storia__titolo-breve{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.storia--breve .tappa__testo .btn{margin-top:var(--gap-titolo)}
+.storia--breve .tappa__testo h3{font-size:clamp(1.75rem,2.4vw,2.75rem);line-height:1.13;text-wrap:balance}
+.storia--breve .tappa__testo p{font-size:var(--fs-p);line-height:var(--lh-p);opacity:1;max-width:34ch}
+.storia--breve .tappa__anno{font-size:clamp(3.75rem,7vw,7.5rem)}
+.storia--breve.storia--orizz{padding:0;overflow:visible}
+.storia--breve.storia--orizz .storia__scena{height:100svh;min-height:0}
+.storia--breve.storia--orizz .storia__pista{padding:0;height:100%;align-items:stretch}
+.storia--breve.storia--orizz .tappa{flex:0 0 100vw;width:100vw;height:100%;padding:calc(var(--hdr-compatta) + 1.25rem) max(var(--pad-x),calc((100vw - 1200px)/2)) 5rem;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-content:center;align-items:center;gap:clamp(2rem,5vw,5.5rem)}
+.storia--breve.storia--orizz .tappa:nth-child(n) .tappa__foto{position:relative;inset:auto;width:100%;height:min(58svh,570px);margin:0;order:0;aspect-ratio:auto}
+.storia--breve.storia--orizz .tappa__foto img{inset:0;width:100%;height:100%;transform:translateX(var(--foto-x,0px)) scale(1.12)}
+.storia--breve.storia--orizz .tappa:nth-child(n) .tappa__colonna{position:relative;inset:auto;width:auto;height:auto;display:flex;justify-content:center;gap:var(--gap-label);min-width:0}
+.storia--breve.storia--orizz .tappa__anno{transform:translateX(var(--anno-x,0px));margin:0}
+.storia--breve.storia--orizz .tappa__testo{transform:translateX(var(--testo-x,0px));max-width:100%}
+.storia--breve.storia--orizz .storia__comandi{left:max(var(--pad-x),calc((100vw - 1200px)/2));right:max(var(--pad-x),calc((100vw - 1200px)/2));bottom:1.8rem}
+@media (max-width:900px){
+ .storia--breve .tappa{display:flex;flex-direction:column;gap:0;padding-bottom:var(--s-7)}
+ .storia--breve .tappa:last-child{padding-bottom:0}
+ .storia--breve .tappa:nth-child(n) .tappa__foto{width:100%;margin:0 0 1.3rem;aspect-ratio:4/3}
+ .storia--breve .tappa__colonna{display:contents}
+}
+@media (min-width:901px) and (max-height:700px){
+ .storia--breve.storia--orizz .tappa{padding-top:calc(var(--hdr-compatta) + .5rem);padding-bottom:3.5rem;gap:3vw}
+ .storia--breve.storia--orizz .tappa:nth-child(n) .tappa__foto{height:52svh}
+ .storia--breve.storia--orizz .tappa__anno{font-size:clamp(3rem,8vh,5rem)}
+ .storia--breve.storia--orizz .tappa__testo h3{font-size:clamp(1.6rem,4vh,2.4rem)}
+ .storia--breve.storia--orizz .tappa__testo .btn{margin-top:1rem}
+ .storia--breve.storia--orizz .storia__comandi{bottom:.6rem}
+}
+@media (min-width:901px){.storia--breve:not(.storia--orizz) .tappa{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}.storia--breve:not(.storia--orizz) .tappa__foto{width:100%;margin:0;order:0;max-height:65vh}}
+
+/* V9: anni senza fotografia d'archivio: tavola tipografica (impasto, salvia, terracotta, ambra a rotazione) */
+.tappa__foto--tipo{--t:#d4b58e;--i:#29211c;background:var(--t)}
+.tappa:nth-child(4n+2) .tappa__foto--tipo{--t:#4d6337;--i:#f3e9d7}
+.tappa:nth-child(4n+3) .tappa__foto--tipo{--t:#bb5c31;--i:#f3e9d7}
+.tappa:nth-child(4n+4) .tappa__foto--tipo{--t:#e7b35c;--i:#29211c}
+.tappa__tipo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,2.4vw,34px);color:var(--i);will-change:transform;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:5px 5px}
+.tappa__tipo b{font-family:var(--display);font-weight:500;font-size:clamp(30px,3.4vw,62px);line-height:.98;letter-spacing:-.03em;max-width:9ch;text-wrap:balance}
+.tappa__tipo em{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(20px,1.8vw,30px);margin-top:.6em;opacity:.9}
+/* il titolo e' gia' sulla tavola tipografica: nella colonna resta per i lettori di schermo */
+.tappa--tipo .tappa__testo h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
